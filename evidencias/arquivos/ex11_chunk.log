@@ -1,0 +1,29 @@
+2026-12-15 20:19:29.149-03:00 | pid=27456   | principal | início: 10000000 amostras, 20 blocos de até 500000, 4 workers, 30 monitores
+2026-12-15 20:19:29.264-03:00 | pid=27456   | principal | progresso   0.0% | blocos 0/20 | pi parcial -
+2026-12-15 20:19:29.266-03:00 | pid=27459   | worker    | worker pronto (ppid=27458)
+2026-12-15 20:19:29.269-03:00 | pid=27460   | worker    | worker pronto (ppid=27458)
+2026-12-15 20:19:29.273-03:00 | pid=27461   | worker    | worker pronto (ppid=27458)
+2026-12-15 20:19:29.275-03:00 | pid=27462   | worker    | worker pronto (ppid=27458)
+2026-12-15 20:19:29.334-03:00 | pid=27460   | worker    | bloco 2 concluído: 500000 iterações, 392707 hits, 0.065 s
+2026-12-15 20:19:29.336-03:00 | pid=27461   | worker    | bloco 3 concluído: 500000 iterações, 392462 hits, 0.063 s
+2026-12-15 20:19:29.337-03:00 | pid=27459   | worker    | bloco 1 concluído: 500000 iterações, 392678 hits, 0.071 s
+2026-12-15 20:19:29.339-03:00 | pid=27462   | worker    | bloco 4 concluído: 500000 iterações, 392589 hits, 0.063 s
+2026-12-15 20:19:29.398-03:00 | pid=27460   | worker    | bloco 5 concluído: 500000 iterações, 392222 hits, 0.063 s
+2026-12-15 20:19:29.401-03:00 | pid=27459   | worker    | bloco 7 concluído: 500000 iterações, 392559 hits, 0.063 s
+2026-12-15 20:19:29.407-03:00 | pid=27461   | worker    | bloco 6 concluído: 500000 iterações, 392667 hits, 0.071 s
+2026-12-15 20:19:29.409-03:00 | pid=27462   | worker    | bloco 8 concluído: 500000 iterações, 392921 hits, 0.070 s
+2026-12-15 20:19:29.466-03:00 | pid=27460   | worker    | bloco 9 concluído: 500000 iterações, 392850 hits, 0.068 s
+2026-12-15 20:19:29.472-03:00 | pid=27459   | worker    | bloco 10 concluído: 500000 iterações, 393014 hits, 0.071 s
+2026-12-15 20:19:29.478-03:00 | pid=27461   | worker    | bloco 11 concluído: 500000 iterações, 392275 hits, 0.070 s
+2026-12-15 20:19:29.486-03:00 | pid=27462   | worker    | bloco 12 concluído: 500000 iterações, 393159 hits, 0.076 s
+2026-12-15 20:19:29.514-03:00 | pid=27456   | principal | progresso  60.0% | blocos 12/20 | pi parcial 3.141402
+2026-12-15 20:19:29.530-03:00 | pid=27460   | worker    | bloco 13 concluído: 500000 iterações, 392673 hits, 0.064 s
+2026-12-15 20:19:29.535-03:00 | pid=27459   | worker    | bloco 14 concluído: 500000 iterações, 392490 hits, 0.063 s
+2026-12-15 20:19:29.541-03:00 | pid=27461   | worker    | bloco 15 concluído: 500000 iterações, 392619 hits, 0.063 s
+2026-12-15 20:19:29.549-03:00 | pid=27462   | worker    | bloco 16 concluído: 500000 iterações, 392387 hits, 0.063 s
+2026-12-15 20:19:29.595-03:00 | pid=27460   | worker    | bloco 17 concluído: 500000 iterações, 392275 hits, 0.064 s
+2026-12-15 20:19:29.599-03:00 | pid=27459   | worker    | bloco 18 concluído: 500000 iterações, 392790 hits, 0.063 s
+2026-12-15 20:19:29.605-03:00 | pid=27461   | worker    | bloco 19 concluído: 500000 iterações, 392949 hits, 0.064 s
+2026-12-15 20:19:29.612-03:00 | pid=27462   | worker    | bloco 20 concluído: 500000 iterações, 392680 hits, 0.062 s
+2026-12-15 20:19:29.616-03:00 | pid=27456   | principal | progresso 100.0% | blocos 20/20 | pi parcial 3.141186
+2026-12-15 20:19:29.616-03:00 | pid=27456   | principal | fim: pi = 3.14118640 em 0.468 s

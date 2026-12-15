@@ -1,0 +1,61 @@
+{
+  "ambiente": "host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs",
+  "rodadas": 5,
+  "linhas": [
+    {
+      "caso": "só o cálculo",
+      "tempo": 1.3952494960003605,
+      "min": 1.3682311689999551,
+      "max": 1.6166079720005655,
+      "cpu_principal": 0.030811533999999918,
+      "razao": 1.0
+    },
+    {
+      "caso": "cálculo + log",
+      "tempo": 1.42467192300046,
+      "min": 1.4207438140001614,
+      "max": 1.4646241079999527,
+      "cpu_principal": 0.029029827000000008,
+      "razao": 0.9793479280913083
+    },
+    {
+      "caso": "cálculo + 20 tarefas",
+      "tempo": 1.4122903030001908,
+      "min": 1.3911013979995914,
+      "max": 1.4424894559997483,
+      "cpu_principal": 0.04946506400000006,
+      "atraso_mediano_ms": 0.7512779999160335,
+      "atraso_p99_ms": 4.399307000348907,
+      "razao": 0.9879339205518655
+    },
+    {
+      "caso": "cálculo + log + 20 tarefas",
+      "tempo": 1.4335454609999942,
+      "min": 1.4133949409997513,
+      "max": 1.4830902809999316,
+      "cpu_principal": 0.052122695,
+      "atraso_mediano_ms": 0.7094250007139702,
+      "atraso_p99_ms": 4.0393250004854,
+      "razao": 0.9732858384742681
+    },
+    {
+      "caso": "cálculo + log + 500 tarefas",
+      "tempo": 1.4477547749993391,
+      "min": 1.4328407530001641,
+      "max": 1.5317012370005614,
+      "cpu_principal": 0.06432248799999973,
+      "atraso_mediano_ms": 0.6742869999652595,
+      "atraso_p99_ms": 3.6188769997170245,
+      "razao": 0.9637333062852426
+    },
+    {
+      "caso": "cálculo dentro do laço",
+      "tempo": 0.7271977139998853,
+      "min": 0.7247351119995074,
+      "max": 0.7597977450004691,
+      "atraso_mediano_ms": 587.3628860002646,
+      "atraso_p99_ms": 677.3612090002644,
+      "razao": 1.9186659544430038
+    }
+  ]
+}

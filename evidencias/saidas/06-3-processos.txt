@@ -1,0 +1,53 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 6 · Tarefa 3: no painel do meio, gravação contínua; no de baixo, quem usa o disco'
+Exercício 6 · Tarefa 3: no painel do meio, gravação contínua; no de baixo, quem usa o disco
+becker@alienwarePC  ~/DR2_AT
+❯
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ bash -c 'while dd if=/dev/zero of=/mnt/ex06/dados bs=4k count=30000 oflag=direct,dsync status=progress; do :; done'
+5844992 bytes (5.8 MB, 5.6 MiB) copied, 18.0131 s, 324 kB/s^C¶
+root@alienwarePC /home/becker/DR2_AT  18s
+❯
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ set disco (basename (losetup -nO NAME -j /var/tmp/dr2_ex06.img)); echo $disco
+loop2
+root@alienwarePC /home/becker/DR2_AT
+❯ fuser -vm /mnt/ex06
+                     USER        PID ACCESS COMMAND
+/mnt/ex06:           root     kernel mount /mnt/ex06
+                     root      13395 F.... dd
+root@alienwarePC /home/becker/DR2_AT
+❯ lsof -w /mnt/ex06 | cut -c1-110
+COMMAND   PID USER FD   TYPE DEVICE SIZE/OFF NODE NAME
+dd      13395 root 4w   REG  259,2  1789952   13 /mnt/ex06/dados
+root@alienwarePC /home/becker/DR2_AT
+❯ set dd (pgrep -nx dd); ps -o pid,ppid,stat,pcpu,wchan:24,comm -p $dd
+    PID    PPID STAT %CPU WCHAN                    COMMAND
+  13395   13394 Dl+   1.5 jbd2_log_wait_commit     dd
+root@alienwarePC /home/becker/DR2_AT
+❯ grep -E '^wchar|^syscw|write_bytes' /proc/$dd/io
+wchar: 2404769
+syscw: 1189
+write_bytes: 4816896
+cancelled_write_bytes: 0
+root@alienwarePC /home/becker/DR2_AT
+❯ for i in 1 2; for d in $disco sdf; awk -v d=$d '{ printf "%-6s escritas %d (%d MiB)   ", d, $5, $7/2048 }' /sys/block/$d/s
+tat; end; echo; sleep 4; end
+loop2  escritas 2047 (47 MiB)   sdf    escritas 7716 (189 MiB)
+loop2  escritas 3016 (57 MiB)   sdf    escritas 9978 (211 MiB)
+root@alienwarePC /home/becker/DR2_AT  8s
+❯ umount /mnt/ex06
+umount: /mnt/ex06: target is busy.
+root@alienwarePC /home/becker/DR2_AT
+❯ umount /mnt/ex06; and losetup -d /dev/$disco; and rm /var/tmp/dr2_ex06.img; and rmdir /mnt/ex06
+root@alienwarePC /home/becker/DR2_AT
+❯ losetup -nO NAME,BACK-FILE | grep -c ex06
+0
+root@alienwarePC /home/becker/DR2_AT
+❯

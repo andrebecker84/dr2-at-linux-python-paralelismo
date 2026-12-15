@@ -1,0 +1,33 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 3 · Tarefa 1: pipeline que filtra os logs'
+Exercício 3 · Tarefa 1: pipeline que filtra os logs
+becker@alienwarePC  ~/DR2_AT
+❯ cat /var/log/syslog.1 /var/log/syslog | cut -d' ' -f3 | sed 's/\[.*//; s/:$//' | sort | uniq -c | sort -rn | head -n 8
+   5694 kernel
+   3261 systemd
+    715 ubuntu-insights
+    404 wsl-pro-service
+     65 systemd-resolved
+     59 rsyslogd
+     47 dbus-daemon
+     44 (ubuntu-insights)
+becker@alienwarePC  ~/DR2_AT
+❯ cat /var/log/syslog.1 /var/log/syslog | grep -iE 'error|fail|warn' | cut -d' ' -f3 | sed 's/\[.*//; s/:$//' | sort | uniq
+-c | sort -rn | head -n 6 | tee evidencias/ex03_problemas.txt
+    332 wsl-pro-service
+    201 kernel
+     70 systemd
+     44 (ubuntu-insights)
+     13 unattended-upgrade-shutdown
+     11 ubuntu-insights
+becker@alienwarePC  ~/DR2_AT
+❯ zcat -f /var/log/dpkg.log* | awk '$3 == "install" { print substr($1, 1, 7) }' | sort | uniq -c
+    522 2026-02
+    145 2026-04
+      1 2026-05
+      5 2026-08
+     14 2026-10
+     84 2026-11
+      2 2026-12
+becker@alienwarePC  ~/DR2_AT
+❯

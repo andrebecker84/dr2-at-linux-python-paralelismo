@@ -1,0 +1,61 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 3 · Tarefa 3: pausar, retomar e encerrar'
+Exercício 3 · Tarefa 3: pausar, retomar e encerrar
+becker@alienwarePC  ~/DR2_AT
+❯ kill -STOP -- -$grupo; jobs
+Job     Group   CPU     State   Command
+1       7598    0%      stopped tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^
+T]*T//' > evidencias/ex03_alertas.txt &
+fish: Job 1, 'tail -n 0 -F /var/log/syslog | …' has stopped
+becker@alienwarePC  ~/DR2_AT
+❯ ps -o pid,pgid,stat,wchan:22,comm -p (pgrep -d, -g $grupo)
+    PID    PGID STAT WCHAN                  COMMAND
+   7598    7598 Tl   do_signal_stop         tail
+   7599    7598 T    do_signal_stop         grep
+   7600    7598 T    do_signal_stop         sed
+becker@alienwarePC  ~/DR2_AT
+❯ logger -t dr2-at "falha simulada 2 (fail)"; sleep 1; wc -l evidencias/ex03_alertas.txt
+1 evidencias/ex03_alertas.txt
+becker@alienwarePC  ~/DR2_AT  1s
+❯ kill -CONT -- -$grupo; sleep 1; jobs
+Job     Group   CPU     State   Command
+1       7598    0%      running tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^
+T]*T//' > evidencias/ex03_alertas.txt &
+becker@alienwarePC  ~/DR2_AT  1s
+❯ cat evidencias/ex03_alertas.txt
+19:47:12.629123-03:00 alienwarePC dr2-at: falha simulada 1 (fail)
+19:47:21.369170-03:00 alienwarePC dr2-at: falha simulada 2 (fail)
+becker@alienwarePC  ~/DR2_AT
+❯ fg
+Send job 1 (tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^T]*T//' > evidencias
+/ex03_alertas.txt &) to foreground
+^Zfish: Job 1, 'tail -n 0 -F /var/log/syslog | …' has stopped
+becker@alienwarePC  ~/DR2_AT  1s
+❯ jobs
+Job     Group   CPU     State   Command
+1       7598    0%      stopped tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^
+T]*T//' > evidencias/ex03_alertas.txt &
+becker@alienwarePC  ~/DR2_AT
+❯ bg
+Send job 1 'tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^T]*T//' > evidencias
+/ex03_alertas.txt &' to background
+becker@alienwarePC  ~/DR2_AT
+❯ kill -TERM -- -$grupo; sleep 1; jobs
+jobs: There are no jobs
+
+fish: Process 7598, 'tail' from job 1, 'tail -n 0 -F /var/log/syslog | …' terminated by signal SIGTERM (Polite quit request)
+
+
+fish: Process 7599, 'grep' from job 1, 'tail -n 0 -F /var/log/syslog | …' terminated by signal SIGTERM (Polite quit request)
+
+
+fish: Process 7600, 'sed' from job 1, 'tail -n 0 -F /var/log/syslog | …' terminated by signal SIGTERM (Polite quit request)
+
+
+fish: Job 1, 'tail -n 0 -F /var/log/syslog | …' has ended
+
+becker@alienwarePC  ~/DR2_AT  1s
+❯ pgrep -g $grupo; or echo "nenhum processo no grupo $grupo"
+nenhum processo no grupo 7598
+becker@alienwarePC  ~/DR2_AT
+❯

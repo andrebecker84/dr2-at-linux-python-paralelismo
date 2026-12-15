@@ -1,0 +1,34 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 3 · Tarefa 2: pipeline em segundo plano'
+Exercício 3 · Tarefa 2: pipeline em segundo plano
+becker@alienwarePC  ~/DR2_AT
+❯ rm -f evidencias/ex03_alertas.txt
+becker@alienwarePC  ~/DR2_AT
+❯ tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^T]*T//' > evidencias/ex03_aler
+tas.txt &
+becker@alienwarePC  ~/DR2_AT
+❯ set grupo (jobs -g | tail -n 1); jobs
+Job     Group   CPU     State   Command
+1       7598    0%      running tail -n 0 -F /var/log/syslog | command grep --line-buffered -iE 'error|fail' | sed -u 's/^[^
+T]*T//' > evidencias/ex03_alertas.txt &
+becker@alienwarePC  ~/DR2_AT
+❯ ps -o pid,ppid,pgid,stat,pcpu,wchan:22,args -p (pgrep -d, -g $grupo)
+    PID    PPID    PGID STAT %CPU WCHAN                  COMMAND
+   7598    7160    7598 Sl    0.0 futex_do_wait          tail -n 0 -F /var/log/syslog
+   7599    7160    7598 S     0.0 anon_pipe_read         grep --line-buffered -iE error|fail
+   7600    7160    7598 S     0.0 anon_pipe_read         sed -u s/^[^T]*T//
+becker@alienwarePC  ~/DR2_AT
+❯ command ls -l /proc/(pgrep -g $grupo -x grep)/fd | cut -d" " -f9-
+
+0 -> pipe:[83036]
+1 -> pipe:[83037]
+10 -> /dev/ptmx
+2 -> /dev/pts/4
+7 -> /dev/ptmx
+becker@alienwarePC  ~/DR2_AT
+❯ logger -t dr2-at "falha simulada 1 (fail)"; sleep 1
+becker@alienwarePC  ~/DR2_AT  1s
+❯ cat evidencias/ex03_alertas.txt
+19:47:12.629123-03:00 alienwarePC dr2-at: falha simulada 1 (fail)
+becker@alienwarePC  ~/DR2_AT
+❯

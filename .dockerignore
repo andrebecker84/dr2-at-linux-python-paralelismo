@@ -1,0 +1,4 @@
+# Só o código entra no contexto do build.
+*
+!src/monte_carlo_pi.py
+!src/experimentos.py

@@ -1,0 +1,49 @@
+2026-12-14T17:02:49.242902-03:00 alienwarePC systemd[1]: rsyslog.service: Sent signal SIGHUP to main process 173 (rsyslogd)
+on client request.
+2026-12-14T17:02:49.243887-03:00 alienwarePC rsyslogd: [origin software="rsyslogd" swVersion="8.2512.0" x-pid="173" x-info="
+https://www.rsyslog.com"] rsyslogd was HUPed
+2026-12-14T17:02:49.255459-03:00 alienwarePC systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-14T17:02:49.255695-03:00 alienwarePC systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-14T17:06:24.919859-03:00 alienwarePC systemd[1]: wsl-pro.service: Scheduled restart job, restart counter is at 1.
+2026-12-14T17:06:24.925260-03:00 alienwarePC systemd[1]: Starting wsl-pro.service - Bridge to Ubuntu Pro agent on Windows...
+2026-12-14T17:06:25.019808-03:00 alienwarePC wsl-pro-service[7170]: #033[36mINFO#033[0m Starting WSL Pro Service version wsl
+-pro-service/0.1.19
+2026-12-14T17:06:25.207119-03:00 alienwarePC systemd[1]: Started wsl-pro.service - Bridge to Ubuntu Pro agent on Windows.
+2026-12-14T17:06:26.345394-03:00 alienwarePC wsl-pro-service[7170]: #033[33mWARNING#033[0m Daemon: could not connect to Wind
+ows Agent: could not get address: could not read agent port file "/mnt/c/Users/becke/.ubuntupro/.address": open /mnt/c/Users
+/becke/.ubuntupro/.address: no such file or directory
+2026-12-14T17:16:29.948521-03:00 alienwarePC wsl-pro-service[7170]: message repeated 15 times: [ #033[33mWARNING#033[0m Daem
+on: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/becke/.ubuntupro
+/.address": open /mnt/c/Users/becke/.ubuntupro/.address: no such file or directory]
+2026-12-14T17:17:01.579523-03:00 alienwarePC CRON[7202]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2026-12-14T17:17:30.008760-03:00 alienwarePC wsl-pro-service[7170]: #033[33mWARNING#033[0m Daemon: could not connect to Wind
+ows Agent: could not get address: could not read agent port file "/mnt/c/Users/becke/.ubuntupro/.address": open /mnt/c/Users
+/becke/.ubuntupro/.address: no such file or directory
+/var/log/syslog
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ echo 'Exercício 2 · Tarefa 3: quem está com o arquivo aberto?'
+Exercício 2 · Tarefa 3: quem está com o arquivo aberto?
+root@alienwarePC /home/becker/DR2_AT
+❯ lsof /var/log/syslog
+COMMAND   PID   USER FD   TYPE DEVICE SIZE/OFF  NODE NAME
+rsyslogd  173 syslog 7w   REG   8,80   215216 25953 /var/log/syslog
+less     6436 becker 4r   REG   8,80   215216 25953 /var/log/syslog
+root@alienwarePC /home/becker/DR2_AT
+❯ ps -o pid,ppid,user,stat,wchan:22,args -p (pgrep -d, -x less)
+    PID    PPID USER     STAT WCHAN                  COMMAND
+   6436    5056 becker   S+   wait_woken             less /var/log/syslog
+root@alienwarePC /home/becker/DR2_AT
+❯ command ls -l /proc/(pgrep -x less)/fd | cut -c1-110
+total 0
+lrwx------ 1 becker becker 64 Dec 15 19:41 0 -> /dev/pts/4
+lrwx------ 1 becker becker 64 Dec 15 19:41 1 -> /dev/pts/4
+lrwx------ 1 becker becker 64 Dec 15 19:41 10 -> /dev/ptmx
+lrwx------ 1 becker becker 64 Dec 15 19:40 2 -> /dev/pts/4
+lr-x------ 1 becker becker 64 Dec 15 19:41 3 -> /dev/pts/4
+lr-x------ 1 becker becker 64 Dec 15 19:41 4 -> /var/log/syslog
+lrwx------ 1 becker becker 64 Dec 15 19:41 7 -> /dev/ptmx
+root@alienwarePC /home/becker/DR2_AT
+❯

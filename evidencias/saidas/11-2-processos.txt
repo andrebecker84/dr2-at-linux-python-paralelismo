@@ -1,0 +1,65 @@
+becker@alienwarePC  ~/DR2_AT
+❯ python3 src/monte_carlo_pi.py --modo paralelo --workers 8 --n-tasks 800 --chunk-size 3_000_000 --log evidencias/ex11_paral
+elo.log
+Monte Carlo para π | host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 27711 | amostras 2.400.000.000 | semente 42
+  8 workers (forkserver) | n_tasks 800 | chunk_size 3.000.000 | 20 tarefas asyncio | log evidencias/ex11_paralelo.log
+  progresso  40.6% | blocos 325/800 | pi parcial 3.141553
+
+-------- painel seguinte --------
+
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 11 · Tarefa 4: os processos, vistos de outro terminal'
+Exercício 11 · Tarefa 4: os processos, vistos de outro terminal
+becker@alienwarePC  ~/DR2_AT
+❯ set p (pgrep -xo mc-principal); pstree -pT $p
+mc-principal(27711)─┬─python3(27712)
+                    └─python3(27713)─┬─mc-worker(27714)
+                                     ├─mc-worker(27715)
+                                     ├─mc-worker(27716)
+                                     ├─mc-worker(27717)
+                                     ├─mc-worker(27718)
+                                     ├─mc-worker(27719)
+                                     ├─mc-worker(27720)
+                                     └─mc-worker(27721)
+becker@alienwarePC  ~/DR2_AT
+❯ ps -o pid,ppid,psr,stat,nlwp,pcpu,rss,time,comm -p (pgrep -d, -g (ps -o pgid= -p $p | string trim))
+    PID    PPID PSR STAT NLWP %CPU   RSS     TIME COMMAND
+  27711   27143   1 Sl+     4  4.9 27532 00:00:00 mc-principal
+  27712   27711   5 S+      1  0.2 15976 00:00:00 python3
+  27713   27711   9 S+      1  1.0 23368 00:00:00 python3
+  27714   27713   7 R+      1 99.6 21268 00:00:08 mc-worker
+  27715   27713   4 R+      1 99.7 21264 00:00:08 mc-worker
+  27716   27713   3 R+      1 99.6 21264 00:00:08 mc-worker
+  27717   27713   8 R+      1 99.7 21264 00:00:08 mc-worker
+  27718   27713   2 R+      1 99.8 21264 00:00:08 mc-worker
+  27719   27713   0 R+      1 99.8 21268 00:00:08 mc-worker
+  27720   27713   6 R+      1 99.8 21264 00:00:08 mc-worker
+  27721   27713   5 R+      1  100 21268 00:00:08 mc-worker
+becker@alienwarePC  ~/DR2_AT
+❯ pidstat -u -w -p (pgrep -d, "^mc-") 5 1 | grep -E "Average.*(CSWCH|mc-|CPU  Com)" | cut -c1-110
+Average:      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+Average:     1000     27711    3.20    0.60    0.00    0.20    3.80     -  mc-principal
+Average:     1000     27714  100.00    0.00    0.00    0.00  100.00     -  mc-worker
+Average:     1000     27715  100.00    0.20    0.00    0.00  100.20     -  mc-worker
+Average:     1000     27716  100.00    0.20    0.00    0.00  100.20     -  mc-worker
+Average:     1000     27717  100.00    0.00    0.00    0.00  100.00     -  mc-worker
+Average:     1000     27718  100.00    0.00    0.00    0.00  100.00     -  mc-worker
+Average:     1000     27719  100.00    0.20    0.00    0.00  100.20     -  mc-worker
+Average:     1000     27720   99.80    0.20    0.00    0.00  100.00     -  mc-worker
+Average:     1000     27721  100.00    0.00    0.00    0.00  100.00     -  mc-worker
+Average:     1000     27711    153.00      3.00  mc-principal
+Average:     1000     27714      0.00      1.00  mc-worker
+Average:     1000     27715      0.00      2.60  mc-worker
+Average:     1000     27716      0.00      3.80  mc-worker
+Average:     1000     27717      0.00      3.40  mc-worker
+Average:     1000     27718      0.00      0.40  mc-worker
+Average:     1000     27719      0.00      1.80  mc-worker
+Average:     1000     27720      0.00      1.20  mc-worker
+Average:     1000     27721      0.00      6.00  mc-worker
+becker@alienwarePC  ~/DR2_AT  5s
+❯ mpstat 2 1 | tail -n 1; cat /proc/loadavg
+Average:     all   78.85    0.00    0.05    0.00    0.00    1.97    0.00    0.00    0.00   19.13
+2.23 0.73 0.48 9/451 27851
+becker@alienwarePC  ~/DR2_AT  2s
+❯

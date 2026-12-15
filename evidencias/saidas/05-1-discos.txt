@@ -1,0 +1,50 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 5 · Tarefas 1 e 2: discos no sysfs'
+Exercício 5 · Tarefas 1 e 2: discos no sysfs
+becker@alienwarePC  ~/DR2_AT
+❯ command ls /sys /sys/class/input; mount -t sysfs
+/sys:
+block  bus  class  dev  devices  firmware  fs  kernel  module  power
+
+/sys/class/input:
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,noatime)
+becker@alienwarePC  ~/DR2_AT
+❯ for d in /sys/block/sd*; printf '%-4s %7s GiB  ro=%s  rotational=%s  %s %s  %s\n' (basename $d) (math -s1 (cat $d/size) x
+512 / 1024^3) (cat $d/ro) (cat $d/queue/rotational) (string trim < $d/device/vendor) (string trim < $d/device/model) (cat $d
+/queue/scheduler); end
+sda      0.7 GiB  ro=1  rotational=1  Msft Virtual Disk  [none] mq-deadline kyber
+sdb      0.1 GiB  ro=1  rotational=1  Msft Virtual Disk  [none] mq-deadline kyber
+sdc        4 GiB  ro=0  rotational=1  Msft Virtual Disk  [none] mq-deadline kyber
+sdd     1024 GiB  ro=0  rotational=1  Msft Virtual Disk  [none] mq-deadline kyber
+sde      0.1 GiB  ro=0  rotational=1  Msft Virtual Disk  [none] mq-deadline kyber
+sdf     1024 GiB  ro=0  rotational=1  Msft Virtual Disk  [none] mq-deadline kyber
+becker@alienwarePC  ~/DR2_AT
+❯ realpath /sys/block/sdf; basename (realpath /sys/block/sdf/device/driver)
+/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/fd1d2cbd-ce7c-535c-966b-eb5f811c95f0/host0/target0:0:0/0:0:0:5/
+block/sdf
+sd
+becker@alienwarePC  ~/DR2_AT
+❯ grep . /sys/block/sdf/{dev,size,queue/logical_block_size,queue/physical_block_size,queue/nr_requests}
+/sys/block/sdf/dev:8:80
+/sys/block/sdf/size:2147483648
+/sys/block/sdf/queue/logical_block_size:512
+/sys/block/sdf/queue/physical_block_size:4096
+/sys/block/sdf/queue/nr_requests:950
+becker@alienwarePC  ~/DR2_AT
+❯ cat /sys/block/sdf/uevent; command ls -l /dev/sdf
+MAJOR=8
+MINOR=80
+DEVNAME=sdf
+DEVTYPE=disk
+DISKSEQ=32
+brw-rw---- 1 root disk 8, 80 Dec 15 19:00 /dev/sdf
+becker@alienwarePC  ~/DR2_AT
+❯ awk '{ printf "leituras %d (%d MiB)  escritas %d (%d MiB)  em andamento %d\n", $1, $3/2048, $5, $7/2048, $9 }' /sys/block/
+sdf/stat
+leituras 19668 (2387 MiB)  escritas 17738 (621 MiB)  em andamento 0
+becker@alienwarePC  ~/DR2_AT
+❯ echo 1 > /sys/block/sdf/ro
+warning: An error occurred while redirecting file '/sys/block/sdf/ro'
+open: Permission denied
+becker@alienwarePC  ~/DR2_AT
+❯

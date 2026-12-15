@@ -1,0 +1,65 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 10 · Tarefa 1: processo de longa duração'; bash -c 'bash src/ex10_tarefa_longa.sh; echo "código de saída:
+$?"'
+Exercício 10 · Tarefa 1: processo de longa duração
+20:17:21  PID 26472 iniciado, trava em /tmp/ex10_tarefa_longa.trava
+20:17:21  passo 1
+20:17:22  passo 2
+20:17:23  passo 3
+20:17:24  passo 4
+20:17:25  passo 5
+20:17:26  passo 6
+20:17:27  passo 7
+20:17:28  passo 8
+20:17:34  passo 9
+20:17:35  passo 10
+20:17:36  passo 11
+20:17:37  passo 12
+20:17:37  SIGUSR1: passo 12, 16 s desde o início
+20:17:37  passo 13
+20:17:38  passo 14
+20:17:39  passo 15
+20:17:39  SIGHUP: novo intervalo de 2 s
+20:17:39  passo 16
+20:17:41  passo 17
+20:17:43  passo 18
+20:17:45  SIGTERM: trava removida no passo 18, saindo
+código de saída: 143
+becker@alienwarePC  ~/DR2_AT  23s
+❯
+
+-------- painel seguinte --------
+
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 10 · Tarefa 2: sinais enviados de outro terminal'
+Exercício 10 · Tarefa 2: sinais enviados de outro terminal
+becker@alienwarePC  ~/DR2_AT
+❯ set pid (cat /tmp/ex10_tarefa_longa.trava)
+becker@alienwarePC  ~/DR2_AT
+❯ ps -o pid,ppid,stat,wchan:16,etime,args -p $pid
+    PID    PPID STAT WCHAN                ELAPSED COMMAND
+  26472   26471 S+   do_wait                00:05 bash src/ex10_tarefa_longa.sh
+becker@alienwarePC  ~/DR2_AT
+❯ grep -E 'Sig(Ign|Cgt)' /proc/$pid/status
+SigIgn: 0000000000000004
+SigCgt: 0000000000014203
+becker@alienwarePC  ~/DR2_AT
+❯ kill -STOP $pid; date +%T; sleep 4; ps -o pid,stat,wchan:16 -p $pid
+20:17:29
+    PID STAT WCHAN
+  26472 T+   do_signal_stop
+becker@alienwarePC  ~/DR2_AT  4s
+❯ kill -CONT $pid; date +%T; sleep 2
+20:17:34
+becker@alienwarePC  ~/DR2_AT  2s
+❯ kill -USR1 $pid; sleep 1
+becker@alienwarePC  ~/DR2_AT  1s
+❯ kill -HUP $pid; sleep 5
+becker@alienwarePC  ~/DR2_AT  5s
+❯ kill -TERM $pid; sleep 1
+becker@alienwarePC  ~/DR2_AT  1s
+❯ ps -p $pid; command ls /tmp/ex10_tarefa_longa.trava
+    PID TTY          TIME CMD
+ls: cannot access '/tmp/ex10_tarefa_longa.trava': No such file or directory
+becker@alienwarePC  ~/DR2_AT
+❯

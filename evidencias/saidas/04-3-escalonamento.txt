@@ -1,0 +1,49 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 4 · Tarefa 3: quatro processos iguais disputando a CPU 3'
+Exercício 4 · Tarefa 3: quatro processos iguais disputando a CPU 3
+becker@alienwarePC  ~/DR2_AT
+❯ for n in 0 5 10; taskset -c 3 nice -n $n bash -c 'while :; do :; done' &; end
+becker@alienwarePC  ~/DR2_AT
+❯ taskset -c 3 chrt -i 0 bash -c 'while :; do :; done' &
+becker@alienwarePC  ~/DR2_AT
+❯ set pids (string join , (jobs -p)); sleep 20
+becker@alienwarePC  ~/DR2_AT  20s
+❯ ps -o pid,cls,pri,ni,psr,stat,pcpu,time,comm -p $pids
+    PID CLS PRI  NI PSR STAT %CPU     TIME COMMAND
+   8908  TS  19   0   3 R    69.5 00:00:16 bash
+   8909  TS  14   5   3 RN   22.7 00:00:05 bash
+   8910  TS   9  10   3 RN    7.4 00:00:01 bash
+   8938 IDL  19   -   3 R     0.1 00:00:00 bash
+becker@alienwarePC  ~/DR2_AT
+❯ top -b -d 5 -n 2 -p $pids | tail -n 5
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   8908 becker    20   0    4948   3708   3432 R  69.5   0.0   0:20.39 bash
+   8909 becker    25   5    4948   3732   3456 R  22.8   0.0   0:06.67 bash
+   8910 becker    30  10    4948   3692   3416 R   7.4   0.0   0:02.19 bash
+   8938 becker    20   0    4948   3680   3408 R   0.2   0.0   0:00.06 bash
+becker@alienwarePC  ~/DR2_AT  5s
+❯ for i in (jobs -p); grep -HE 'se.load.weight|nr_involuntary|sum_exec' /proc/$i/sched | cut -d/ -f3-; end
+8938/sched:se.sum_exec_runtime                          :            64.697010
+8938/sched:nr_involuntary_switches                      :                   16
+8938/sched:se.load.weight                               :                 3072
+8910/sched:se.sum_exec_runtime                          :          2278.332493
+8910/sched:nr_involuntary_switches                      :                  570
+8910/sched:se.load.weight                               :               112640
+8909/sched:se.sum_exec_runtime                          :          6930.474646
+8909/sched:nr_involuntary_switches                      :                 1735
+8909/sched:se.load.weight                               :               343040
+8908/sched:se.sum_exec_runtime                          :         21173.746629
+8908/sched:nr_involuntary_switches                      :                 2379
+8908/sched:se.load.weight                               :              1048576
+becker@alienwarePC  ~/DR2_AT
+❯ cat /proc/pressure/cpu
+some avg10=91.42 avg60=38.19 avg300=9.55 total=37688488
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+becker@alienwarePC  ~/DR2_AT
+❯ kill (jobs -p); sleep 1; jobs
+jobs: There are no jobs
+
+fish: Job 4, 'taskset -c 3 chrt -i 0 bash -c …' terminated by signal SIGTERM (Polite quit request)
+
+becker@alienwarePC  ~/DR2_AT  1s
+❯

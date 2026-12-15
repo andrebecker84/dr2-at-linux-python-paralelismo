@@ -1,0 +1,57 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 6 · Tarefas 1 e 2: particionar e formatar um disco em arquivo, no painel de root'
+Exercício 6 · Tarefas 1 e 2: particionar e formatar um disco em arquivo, no painel de root
+becker@alienwarePC  ~/DR2_AT
+❯
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ set img /var/tmp/dr2_ex06.img; truncate -s 256M $img
+root@alienwarePC /home/becker/DR2_AT
+❯ printf 'label: gpt\nsize=64M, type=U, name=efi\nsize=32M, type=S, name=troca\ntype=L, name=raiz\n' | sfdisk --quiet $img
+root@alienwarePC /home/becker/DR2_AT  0s
+❯ set disco (losetup -fP --show $img); echo $disco; udevadm settle
+/dev/loop2
+root@alienwarePC /home/becker/DR2_AT
+❯ mkswap -L troca {$disco}p2
+Setting up swapspace version 1, size = 32 MiB (33550336 bytes)
+LABEL=troca, UUID=d5f47059-f372-4eb3-a6e6-fb6ce218d4de
+root@alienwarePC /home/becker/DR2_AT
+❯ mkfs.ext4 -q -L raiz {$disco}p3; udevadm settle
+root@alienwarePC /home/becker/DR2_AT
+❯ fdisk -l $disco
+Disk /dev/loop2: 256 MiB, 268435456 bytes, 524288 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A89EDA26-00B2-4FA1-8941-F1796AF9195D
+
+Device        Start    End Sectors  Size Type
+/dev/loop2p1   2048 133119  131072   64M EFI System
+/dev/loop2p2 133120 198655   65536   32M Linux swap
+/dev/loop2p3 198656 522239  323584  158M Linux filesystem
+root@alienwarePC /home/becker/DR2_AT
+❯ mkdir -p /mnt/ex06; mount {$disco}p3 /mnt/ex06
+root@alienwarePC /home/becker/DR2_AT
+❯ lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,PARTTYPENAME,MOUNTPOINT $disco
+NAME       SIZE TYPE FSTYPE LABEL PARTTYPENAME     MOUNTPOINT
+loop2      256M loop
+├─loop2p1   64M part              EFI System
+├─loop2p2   32M part swap   troca Linux swap
+└─loop2p3  158M part ext4   raiz  Linux filesystem /mnt/ex06
+root@alienwarePC /home/becker/DR2_AT
+❯ df -hT /mnt/ex06; du -h $img
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/loop2p3   ext4  132M  152K  121M   1% /mnt/ex06
+17M     /var/tmp/dr2_ex06.img
+root@alienwarePC /home/becker/DR2_AT
+❯ dumpe2fs -h {$disco}p3 2>/dev/null | grep -E "^(Inode count|Block count|Block size|Journal size|Filesystem features)" | cu
+t -c1-118
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit
+Inode count:              40448
+Block count:              40448
+Block size:               4096
+root@alienwarePC /home/becker/DR2_AT
+❯

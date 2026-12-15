@@ -1,0 +1,42 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 7 · Tarefa 3: o serviço em repouso e sob carga'
+Exercício 7 · Tarefa 3: o serviço em repouso e sob carga
+becker@alienwarePC  ~/DR2_AT
+❯ systemd-cgls --no-pager -u systemd-journald.service
+Unit systemd-journald.service (/system.slice/systemd-journald.service):
+└─44 /usr/lib/systemd/systemd-journald
+becker@alienwarePC  ~/DR2_AT
+❯ set cg /sys/fs/cgroup/system.slice/systemd-journald.service
+becker@alienwarePC  ~/DR2_AT
+❯ function medir; cat $cg/cgroup.procs $cg/memory.current; grep usage_usec $cg/cpu.stat; ps -o pid,stat,pcpu,time,rss,comm -
+p (cat $cg/cgroup.procs); end
+becker@alienwarePC  ~/DR2_AT
+❯ medir
+44
+18698240
+usage_usec 450232
+    PID STAT %CPU     TIME   RSS COMMAND
+     44 S<s   0.0 00:00:00 14576 systemd-journal
+becker@alienwarePC  ~/DR2_AT
+❯ seq 5000 | sed 's/^/carga do Ex. 7, linha /' | logger -t dr2-at; sleep 1
+becker@alienwarePC  ~/DR2_AT  1s
+❯ medir
+44
+18903040
+usage_usec 597562
+    PID STAT %CPU     TIME   RSS COMMAND
+     44 S<s   0.0 00:00:00 16452 systemd-journal
+becker@alienwarePC  ~/DR2_AT
+❯ journalctl -t dr2-at --since -1min --no-pager -q | wc -l
+5000
+becker@alienwarePC  ~/DR2_AT
+❯ journalctl -t dr2-at -n 1 -o verbose --no-pager | grep -E '^ *(MESSAGE|PRIORITY|SYSLOG_ID|_PID|_UID|_COMM|_TRANS)'
+    _UID=1000
+    _TRANSPORT=syslog
+    PRIORITY=5
+    SYSLOG_IDENTIFIER=dr2-at
+    _COMM=logger
+    MESSAGE=carga do Ex. 7, linha 5000
+    _PID=15563
+becker@alienwarePC  ~/DR2_AT
+❯

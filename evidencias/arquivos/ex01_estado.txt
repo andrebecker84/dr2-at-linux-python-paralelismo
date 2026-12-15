@@ -1,0 +1,43 @@
+Tue Dec 15 19:40:26 -03 2026
+ 19:40:26 up 40 min,  2 users,  load average: 0.11, 0.70, 0.70
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.0Gi        12Gi        66Mi       1.1Gi        13Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdf       ext4 1007G  8.5G  948G   1% /
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         210  0.0  0.1 123496 32732 ?        Ssl  19:00   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         529  0.0  0.1 1287140 29572 pts/0   Ssl+ 19:00   0:00 /run/docker-desktop/docker-desktop-user-distro proxy --distro-name Ubuntu --docker-desktop-root /mnt/wsl/docker-desktop C:\Program Files\Docker\Docker\resources
+root        4879  0.0  0.1 340184 22480 ?        Ssl  19:39   0:00 /usr/libexec/packagekitd
+root           1  0.0  0.0  24204 15584 ?        Ss   19:00   0:01 /sbin/init
+systemd+      84  0.0  0.0  22316 14536 ?        Ss   19:00   0:00 /usr/lib/systemd/systemd-resolved
+becker      5056  1.3  0.0 291296 13964 pts/4    Ssl  19:39   0:00 /usr/bin/fish
+becker       306  0.0  0.0  22724 13696 ?        Ss   19:00   0:00 /usr/lib/systemd/systemd --user
+root         408  0.0  0.0  22556 13508 ?        Ss   19:00   0:00 /usr/lib/systemd/systemd --user
+becker       328  0.0  0.0 157920 12876 pts/1    Ss+  19:00   0:00 -fish
+root          90  0.0  0.0  35340 12488 ?        Ss   19:00   0:00 /usr/lib/systemd/systemd-udevd
+root          44  0.0  0.0  50680 12260 ?        S<s  19:00   0:00 /usr/lib/systemd/systemd-journald
+root        2039  0.0  0.0 1792300 10752 ?       Ssl  19:31   0:00 /usr/libexec/wsl-pro-service
+becker       248  0.0  0.0 152836  9560 pts/2    Ss+  19:00   0:00 /usr/bin/fish -c sh
+root         118  0.0  0.0  18616  9508 ?        Ss   19:00   0:00 /usr/lib/systemd/systemd-logind
+polkitd     4892  0.1  0.0 306452  8448 ?        Ssl  19:39   0:00 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+syslog       173  0.0  0.0 220552  5976 ?        Ssl  19:00   0:00 /usr/sbin/rsyslogd -n -iNONE
+root         243  0.0  0.0   8772  5608 ?        Ss   19:00   0:00 login -- becker
+message+     109  0.0  0.0   8856  5592 ?        Ss   19:00   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root         434  0.0  0.0   6136  5464 pts/3    Ss+  19:00   0:00 -bash
+root         377  0.0  0.0   8500  5420 ?        Ss   19:00   0:00 login -- root
+becker      5641  0.0  0.0   7160  4380 pts/4    R+   19:40   0:00 ps aux --sort=-%mem
+becker       308  0.0  0.0  22952  4072 ?        S    19:00   0:00 (sd-pam)
+root         412  0.0  0.0  22956  4024 ?        S    19:00   0:00 (sd-pam)
+root         108  0.0  0.0   4472  3104 ?        Ss   19:00   0:00 /usr/sbin/cron -f -P
+root         171  0.0  0.0   5492  2776 tty1     Ss+  19:00   0:00 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d - linux
+root           2  0.0  0.0   3820  2524 ?        Sl   19:00   0:00 /init
+root           7  0.0  0.0   3836  2436 ?        Sl   19:00   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root           3  0.0  0.0   3680  2220 ?        S    19:00   0:00 init-watcher
+becker       337  0.0  0.0   2888  1996 pts/2    S+   19:00   0:00 sh
+root         528  0.0  0.0   3920  1704 ?        S    19:00   0:00 /init
+root        5055  0.0  0.0   3900  1576 ?        S    19:39   0:00 /init
+root         527  0.0  0.0   3852  1508 ?        Ss   19:00   0:00 /init
+root        5054  0.0  0.0   3832  1508 ?        Ss   19:39   0:00 /init
+root         240  0.0  0.0   3848  1500 ?        Ss   19:00   0:00 /init
+root         245  0.0  0.0   3916  1428 ?        S    19:00   0:00 /init

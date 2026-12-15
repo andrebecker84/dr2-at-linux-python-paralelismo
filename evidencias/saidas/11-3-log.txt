@@ -1,0 +1,49 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 11 · Tarefa 2: o log contínuo, escrito por 9 processos'
+Exercício 11 · Tarefa 2: o log contínuo, escrito por 9 processos
+becker@alienwarePC  ~/DR2_AT
+❯ head -n 14 evidencias/ex11_paralelo.log
+2026-12-15 20:19:41.621-03:00 | pid=27711   | principal | início: 2400000000 amostras, 800 blocos de até 3000000, 8 workers,
+ 20 monitores
+2026-12-15 20:19:41.735-03:00 | pid=27714   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.739-03:00 | pid=27715   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.740-03:00 | pid=27716   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.743-03:00 | pid=27717   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.746-03:00 | pid=27711   | principal | progresso   0.0% | blocos 0/800 | pi parcial -
+2026-12-15 20:19:41.748-03:00 | pid=27718   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.752-03:00 | pid=27719   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.752-03:00 | pid=27720   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.757-03:00 | pid=27721   | worker    | worker pronto (ppid=27713)
+2026-12-15 20:19:41.997-03:00 | pid=27711   | principal | progresso   0.0% | blocos 0/800 | pi parcial -
+2026-12-15 20:19:42.214-03:00 | pid=27714   | worker    | bloco 1 concluído: 3000000 iterações, 2356436 hits, 0.467 s
+2026-12-15 20:19:42.223-03:00 | pid=27720   | worker    | bloco 7 concluído: 3000000 iterações, 2357889 hits, 0.471 s
+2026-12-15 20:19:42.241-03:00 | pid=27715   | worker    | bloco 2 concluído: 3000000 iterações, 2356129 hits, 0.494 s
+becker@alienwarePC  ~/DR2_AT
+❯ sed -n "400,405p" evidencias/ex11_paralelo.log
+2026-12-15 20:20:00.447-03:00 | pid=27720   | worker    | bloco 317 concluído: 3000000 iterações, 2356637 hits, 0.311 s
+2026-12-15 20:20:00.517-03:00 | pid=27714   | worker    | bloco 318 concluído: 3000000 iterações, 2357137 hits, 0.325 s
+2026-12-15 20:20:00.521-03:00 | pid=27716   | worker    | bloco 316 concluído: 3000000 iterações, 2356926 hits, 0.404 s
+2026-12-15 20:20:00.576-03:00 | pid=27711   | principal | progresso  39.8% | blocos 318/800 | pi parcial 3.141544
+2026-12-15 20:20:00.582-03:00 | pid=27715   | worker    | bloco 319 concluído: 3000000 iterações, 2356464 hits, 0.369 s
+2026-12-15 20:20:00.601-03:00 | pid=27721   | worker    | bloco 320 concluído: 3000000 iterações, 2356767 hits, 0.350 s
+becker@alienwarePC  ~/DR2_AT
+❯ tail -n 3 evidencias/ex11_paralelo.log
+2026-12-15 20:20:22.540-03:00 | pid=27721   | worker    | bloco 799 concluído: 3000000 iterações, 2356552 hits, 0.299 s
+2026-12-15 20:20:22.543-03:00 | pid=27711   | principal | progresso 100.0% | blocos 800/800 | pi parcial 3.141559
+2026-12-15 20:20:22.543-03:00 | pid=27711   | principal | fim: pi = 3.14155898 em 40.922 s
+becker@alienwarePC  ~/DR2_AT
+❯ cut -d'|' -f2,3 evidencias/ex11_paralelo.log | sort | uniq -c
+    166  pid=27711   | principal
+    100  pid=27714   | worker
+    100  pid=27715   | worker
+    103  pid=27716   | worker
+    100  pid=27717   | worker
+    102  pid=27718   | worker
+    102  pid=27719   | worker
+    100  pid=27720   | worker
+    101  pid=27721   | worker
+becker@alienwarePC  ~/DR2_AT
+❯ grep -vcE '^20[0-9-]+ [0-9:.]+-03:00 \| pid=[0-9]+ +\| (principal|worker) +\| ' evidencias/ex11_paralelo.log
+0
+becker@alienwarePC  ~/DR2_AT
+❯

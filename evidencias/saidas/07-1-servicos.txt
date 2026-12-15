@@ -1,0 +1,54 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 7 · Tarefa 1: o que o systemd iniciou'
+Exercício 7 · Tarefa 1: o que o systemd iniciou
+becker@alienwarePC  ~/DR2_AT
+❯ ps -o pid,args -p 1; systemctl is-system-running; systemctl get-default
+    PID COMMAND
+      1 /sbin/init
+running
+graphical.target
+becker@alienwarePC  ~/DR2_AT
+❯ systemd-analyze | cat
+Startup finished in 2.182s (userspace)
+graphical.target reached after 2.180s in userspace.
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl list-units --type=service --state=running --no-pager --no-legend | cut -c1-118
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  getty@tty1.service          loaded active running Getty on tty1
+  polkit.service              loaded active running Authorization Manager
+  rsyslog.service             loaded active running System Logging Service
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  user@0.service              loaded active running User Manager for UID 0
+  user@1000.service           loaded active running User Manager for UID 1000
+  wsl-pro.service             loaded active running Bridge to Ubuntu Pro agent on Windows
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl list-unit-files --type=service --no-legend --no-pager | awk '{ print $2 }' | sort | uniq -c
+     10 alias
+     19 disabled
+     25 enabled
+      1 enabled-runtime
+      2 generated
+      6 masked
+      3 masked-runtime
+    124 static
+becker@alienwarePC  ~/DR2_AT  0s
+❯ systemctl --failed --no-pager --no-legend | wc -l
+0
+becker@alienwarePC  ~/DR2_AT
+❯ systemd-analyze critical-chain --no-pager | tail -n +4 | head -n 9
+graphical.target @2.180s
+└─multi-user.target @2.179s
+  └─unattended-upgrades.service @1.226s
+    └─systemd-logind.service @784ms +99ms
+      └─basic.target @747ms
+        └─sockets.target @747ms
+          └─systemd-logind-varlink.socket @746ms +38us
+            └─sysinit.target @734ms
+              └─systemd-udevd.service @618ms +115ms
+becker@alienwarePC  ~/DR2_AT  0s
+❯

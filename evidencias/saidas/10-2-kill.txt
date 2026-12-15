@@ -1,0 +1,35 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 10 · Tarefa 3: SIGKILL não pode ser tratado'; bash -c 'bash src/ex10_tarefa_longa.sh; echo "código de saíd
+a: $?"'
+Exercício 10 · Tarefa 3: SIGKILL não pode ser tratado
+20:17:53  PID 26892 iniciado, trava em /tmp/ex10_tarefa_longa.trava
+20:17:53  passo 1
+20:17:54  passo 2
+20:17:55  passo 3
+20:17:56  passo 4
+bash: line 1: 26892 Killed                     bash src/ex10_tarefa_longa.sh
+código de saída: 137
+becker@alienwarePC  ~/DR2_AT  3s
+❯
+
+-------- painel seguinte --------
+
+becker@alienwarePC  ~/DR2_AT
+❯ set pid (cat /tmp/ex10_tarefa_longa.trava); kill -KILL $pid; sleep 1
+becker@alienwarePC  ~/DR2_AT  1s
+❯ ps -p $pid; command ls -l /tmp/ex10_tarefa_longa.trava
+    PID TTY          TIME CMD
+-rw-r--r-- 1 becker becker 6 Dec 15 20:17 /tmp/ex10_tarefa_longa.trava
+becker@alienwarePC  ~/DR2_AT
+❯ rm /tmp/ex10_tarefa_longa.trava
+becker@alienwarePC  ~/DR2_AT
+❯ for s in HUP INT USR1 TERM KILL STOP CONT; printf "%-5s %s\n" $s (kill -l $s); end
+HUP   1
+INT   2
+USR1  10
+TERM  15
+KILL  9
+STOP  19
+CONT  18
+becker@alienwarePC  ~/DR2_AT
+❯

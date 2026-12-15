@@ -1,0 +1,56 @@
+becker@alienwarePC  ~/DR2_AT
+❯ udevadm monitor --kernel --udev --subsystem-match=input
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+KERNEL[5516.911406] add      /devices/virtual/input/input3 (input)
+KERNEL[5516.911501] add      /devices/virtual/input/input3/event0 (input)
+UDEV  [5516.912810] add      /devices/virtual/input/input3 (input)
+UDEV  [5516.944744] add      /devices/virtual/input/input3/event0 (input)
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ echo 'Exercício 5 · Tarefa 2: um teclado virtual aparece no sysfs'
+Exercício 5 · Tarefa 2: um teclado virtual aparece no sysfs
+root@alienwarePC /home/becker/DR2_AT
+❯ command ls /sys/class/input | wc -l
+0
+root@alienwarePC /home/becker/DR2_AT
+❯ modprobe -a uinput evdev; lsmod | grep -E 'uinput|evdev'
+evdev                  24576  0
+uinput                 20480  0
+root@alienwarePC /home/becker/DR2_AT
+❯ python3 src/ex05_teclado_virtual.py 90 > /dev/null &
+root@alienwarePC /home/becker/DR2_AT
+❯ sleep 1; realpath /sys/class/input/*
+/sys/devices/virtual/input/input3/event0
+/sys/devices/virtual/input/input3
+root@alienwarePC /home/becker/DR2_AT  1s
+❯ set e /sys/class/input/(command ls /sys/class/input | grep input)
+root@alienwarePC /home/becker/DR2_AT
+❯ grep . $e/{name,id/bustype,id/vendor,id/product,capabilities/ev,capabilities/key}
+/sys/class/input/input3/name:DR2-AT Teclado Virtual
+/sys/class/input/input3/id/bustype:0006
+/sys/class/input/input3/id/vendor:0d02
+/sys/class/input/input3/id/product:00a7
+/sys/class/input/input3/capabilities/ev:3
+/sys/class/input/input3/capabilities/key:fffff fffffffffffffffe
+root@alienwarePC /home/becker/DR2_AT
+❯ grep -A 8 DR2 /proc/bus/input/devices
+N: Name="DR2-AT Teclado Virtual"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input3
+U: Uniq=
+H: Handlers=sysrq kbd event0
+B: PROP=0
+B: EV=3
+B: KEY=fffff fffffffffffffffe
+
+root@alienwarePC /home/becker/DR2_AT
+❯ command ls -l /dev/input
+total 0
+crw-rw---- 1 root input 13, 64 Dec 15 20:32 event0
+root@alienwarePC /home/becker/DR2_AT
+❯

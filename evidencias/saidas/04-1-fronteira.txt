@@ -1,0 +1,32 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 4 · Tarefa 1: a fronteira entre usuário e kernel'
+Exercício 4 · Tarefa 1: a fronteira entre usuário e kernel
+becker@alienwarePC  ~/DR2_AT
+❯ uname -srm
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+becker@alienwarePC  ~/DR2_AT
+❯ env TIMEFORMAT="real %R s | usuário %U s | kernel %S s" bash -c "time dd if=/dev/zero of=/dev/null bs=1 count=5000000 stat
+us=none"
+real 2.370 s | usuário 1.070 s | kernel 1.299 s
+becker@alienwarePC  ~/DR2_AT  2s
+❯ env TIMEFORMAT="real %R s | usuário %U s | kernel %S s" bash -c "time python3 -c 'sum(i * i for i in range(40_000_000))'"
+real 3.330 s | usuário 3.280 s | kernel 0.028 s
+becker@alienwarePC  ~/DR2_AT  3s
+❯ grep -E 'State|Threads|ctxt' /proc/self/status
+State:  R (running)
+Threads:        1
+voluntary_ctxt_switches:        0
+nonvoluntary_ctxt_switches:     0
+becker@alienwarePC  ~/DR2_AT
+❯ ldd /usr/bin/bash
+        linux-vdso.so.1 (0x0000706e64803000)
+        libtinfo.so.6 => /usr/lib/x86_64-linux-gnu/libtinfo.so.6 (0x0000706e6463c000)
+        libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000706e64400000)
+        /lib64/ld-linux-x86-64.so.2 (0x0000706e64805000)
+becker@alienwarePC  ~/DR2_AT
+❯ cat /proc/sys/kernel/{ostype,osrelease,pid_max}
+Linux
+6.18.58.1-microsoft-standard-WSL2
+4194304
+becker@alienwarePC  ~/DR2_AT
+❯

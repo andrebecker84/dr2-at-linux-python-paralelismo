@@ -1,0 +1,47 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 7 · Tarefa 2: um serviço essencial, o systemd-journald'
+Exercício 7 · Tarefa 2: um serviço essencial, o systemd-journald
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl status systemd-journald --no-pager -n 0 | cut -c1-120
+● systemd-journald.service - Journal Service
+     Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
+    Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
+             └─nice.conf
+     Active: active (running) since Tue 2026-12-15 19:00:30 -03; 1h 5min ago
+ Invocation: f42389513c154ceca7f31f1bfe893e9b
+TriggeredBy: ● systemd-journald-dev-log.socket
+             ○ systemd-journald-audit.socket
+             ● systemd-journald.socket
+       Docs: man:systemd-journald.service(8)
+             man:journald.conf(5)
+   Main PID: 44 (systemd-journal)
+     Status: "Processing requests..."
+      Tasks: 1 (limit: 19182)
+   FD Store: 10 (limit: 4224)
+     Memory: 17.8M (peak: 18.6M)
+        CPU: 450ms
+     CGroup: /system.slice/systemd-journald.service
+             └─44 /usr/lib/systemd/systemd-journald
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl show systemd-journald -p Type,Restart,WatchdogUSec,MainPID,NRestarts,OOMScoreAdjust,TriggeredBy
+TriggeredBy=systemd-journald-dev-log.socket systemd-journald-audit.socket systemd-journald.socket
+Type=notify-reload
+Restart=always
+WatchdogUSec=3min
+MainPID=44
+NRestarts=0
+OOMScoreAdjust=-250
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl cat systemd-journald | grep -E "^(Exec|Restart|Sockets|Watchdog|Protect|SystemCall|CapabilityB)" | cut -c1-118
+ExecStart=/usr/lib/systemd/systemd-journald
+ProtectClock=yes
+Restart=always
+RestartSec=0
+Sockets=systemd-journald.socket systemd-journald-dev-log.socket
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+WatchdogSec=3min
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_OVERRIDE CAP_SYS_PTRACE CAP_SYSLOG CAP_AUDIT_CONTROL CAP_AUDIT_READ CAP_CH
+becker@alienwarePC  ~/DR2_AT
+❯

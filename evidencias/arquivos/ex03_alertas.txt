@@ -1,0 +1,2 @@
+19:47:12.629123-03:00 alienwarePC dr2-at: falha simulada 1 (fail)
+19:47:21.369170-03:00 alienwarePC dr2-at: falha simulada 2 (fail)

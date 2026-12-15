@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs de execuções locais; os das evidências ficam em evidencias/arquivos/
+logs/
+
+# Editores e sistema (Windows, OneDrive, macOS)
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Entrega da disciplina: o .docx e o PDF vão pela plataforma do Infnet, não pelo repositório
+~$*
+andre_becker_DR2_AT.docx
+andre_becker_DR2_AT.pdf
+
+# Ferramentas locais: captura das telas e geração do documento de entrega
+scripts/
+docs/molde/

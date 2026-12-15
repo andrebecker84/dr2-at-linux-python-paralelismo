@@ -1,0 +1,65 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 5 · Tarefa 3: processo que lê o sysfs sem parar'
+Exercício 5 · Tarefa 3: processo que lê o sysfs sem parar
+becker@alienwarePC  ~/DR2_AT
+❯ bash -c 'while :; do read -r s < /sys/block/sdf/stat; done' &
+becker@alienwarePC  ~/DR2_AT
+❯ sleep 4
+becker@alienwarePC  ~/DR2_AT  4s
+❯ ps -o pid,stat,pcpu,time,args -p (jobs -p)
+    PID STAT %CPU     TIME COMMAND
+  32175 R    99.8 00:00:05 bash -c while :; do read -r s < /sys/block/sdf/stat; done
+becker@alienwarePC  ~/DR2_AT
+❯ grep -E 'rchar|syscr|read_bytes' /proc/(jobs -p)/io
+rchar: 108569608
+syscr: 709581
+read_bytes: 0
+becker@alienwarePC  ~/DR2_AT
+❯ awk '{ printf "CPU em modo usuário %.2f s, em modo kernel %.2f s\n", $14/100, $15/100 }' /proc/(jobs -p)/stat
+CPU em modo usuário 4.22 s, em modo kernel 3.34 s
+becker@alienwarePC  ~/DR2_AT
+❯ kill (jobs -p)
+
+fish: Job 1, 'bash -c 'while :; do read -r s …' terminated by signal SIGTERM (Polite quit request)
+
+becker@alienwarePC  ~/DR2_AT
+❯
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ echo 'Exercício 5 · Tarefa 3: quem lê o teclado?'
+Exercício 5 · Tarefa 3: quem lê o teclado?
+root@alienwarePC /home/becker/DR2_AT
+❯ set ev /dev/input/(command ls /dev/input | grep event)
+root@alienwarePC /home/becker/DR2_AT
+❯ cat $ev > /dev/null &
+root@alienwarePC /home/becker/DR2_AT
+❯ sleep 2; lsof $ev /dev/uinput 2>/dev/null
+COMMAND     PID USER FD   TYPE DEVICE SIZE/OFF NODE NAME
+systemd-l   118 root 21u   CHR  13,64      0t0  501 /dev/input/event0
+python3   31911 root  3w   CHR 10,223      0t0  195 /dev/uinput
+cat       32426 root  3r   CHR  13,64      0t0  501 /dev/input/event0
+root@alienwarePC /home/becker/DR2_AT  2s
+❯ ps -o pid,user,stat,pcpu,wchan:20,args -C python3,cat,systemd-udevd
+    PID USER     STAT %CPU WCHAN                COMMAND
+     90 root     Ss    0.0 do_epoll_wait        /usr/lib/systemd/systemd-udevd
+  31911 root     S     0.0 hrtimer_nanosleep    python3 src/ex05_teclado_virtual.py 90
+  32426 root     S     0.0 -                    cat /dev/input/event0
+root@alienwarePC /home/becker/DR2_AT
+❯ head -c 96 $ev | xxd -c 24 -g 2
+00000000: 23ce 216b 0000 0000 0763 0700 0000 0000 0100 2a00 0100 0000  #.!k.....c........*.....
+00000018: 23ce 216b 0000 0000 0763 0700 0000 0000 0000 0000 0000 0000  #.!k.....c..............
+00000030: 23ce 216b 0000 0000 4963 0700 0000 0000 0100 2a00 0000 0000  #.!k....Ic........*.....
+00000048: 23ce 216b 0000 0000 4963 0700 0000 0000 0000 0000 0000 0000  #.!k....Ic..............
+root@alienwarePC /home/becker/DR2_AT  0s
+❯ kill (jobs -p); sleep 1; modprobe -r uinput evdev; command ls /sys/class/input | wc -l
+0
+
+fish: Job 2, 'cat $ev > /dev/null &' terminated by signal SIGTERM (Polite quit request)
+
+
+fish: Job 1, 'python3 src/ex05_teclado_virtua…' terminated by signal SIGTERM (Polite quit request)
+
+root@alienwarePC /home/becker/DR2_AT  1s
+❯

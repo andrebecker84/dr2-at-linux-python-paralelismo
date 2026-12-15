@@ -1,0 +1,40 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 9 · Tarefa 3: no painel de baixo, o host do Docker Desktop'
+Exercício 9 · Tarefa 3: no painel de baixo, o host do Docker Desktop
+becker@alienwarePC  ~/DR2_AT
+❯ docker top dr2-at-ex09 -o pid,ppid,pcpu,args
+PID                 PPID                %CPU                COMMAND
+18150               18127               0.3                 /sbin/docker-init -- sh -c while :; do :; done
+18164               18150               49.4                sh -c while :; do :; done
+becker@alienwarePC  ~/DR2_AT
+❯
+
+-------- painel seguinte --------
+
+/ # P=$(pgrep -n -f 'while :; do :; done'); ps -o pid,ppid,stat,args | grep '[w]hile :; do'
+18245 18222 S    /sbin/docker-init -- sh -c while :; do :; done
+18259 18245 R    sh -c while :; do :; done
+/ # grep -E '^(Name|State|NSpid)' /proc/$P/status
+Name:   sh
+State:  R (running)
+NSpid:  18259   18164   7
+/ # for n in pid mnt net uts ipc user cgroup; do echo "$n  container $(readlink /proc/$P/ns/$n)  host $(readlink /proc/1/ns/
+$n)"; done
+pid  container pid:[4026532743]  host pid:[4026532173]
+mnt  container mnt:[4026532740]  host mnt:[4026532170]
+net  container net:[4026532745]  host net:[4026531833]
+uts  container uts:[4026532741]  host uts:[4026532171]
+ipc  container ipc:[4026532742]  host ipc:[4026532172]
+user  container user:[4026531837]  host user:[4026531837]
+cgroup  container cgroup:[4026532744]  host cgroup:[4026531835]
+/ # CG=/sys/fs/cgroup$(cut -d: -f3 /proc/$P/cgroup); echo $CG | cut -c1-110
+/sys/fs/cgroup/docker/e7db78f1de2ce246a6ec82881a5a5aad4b388a2f946fe86de92d72cdbeafdf63
+/ # cd $CG; cat cpu.max memory.max pids.current; grep -E "nr_|throttled" cpu.stat; cd /
+50000 100000
+67108864
+2
+nr_periods 216
+nr_throttled 214
+throttled_usec 11201584
+nr_bursts 0
+/ #

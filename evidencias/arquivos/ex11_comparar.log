@@ -1,0 +1,121 @@
+2026-12-15 20:19:25.962-03:00 | pid=27412   | principal | início: 100000000 amostras, 100 blocos de até 1000000, 10 workers, 20 monitores
+2026-12-15 20:19:26.079-03:00 | pid=27415   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.081-03:00 | pid=27416   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.084-03:00 | pid=27417   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.088-03:00 | pid=27418   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.089-03:00 | pid=27419   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.092-03:00 | pid=27420   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.094-03:00 | pid=27421   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.094-03:00 | pid=27412   | principal | progresso   0.0% | blocos 0/100 | pi parcial -
+2026-12-15 20:19:26.098-03:00 | pid=27422   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.105-03:00 | pid=27423   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.109-03:00 | pid=27424   | worker    | worker pronto (ppid=27414)
+2026-12-15 20:19:26.249-03:00 | pid=27415   | worker    | bloco 1 concluído: 1000000 iterações, 785569 hits, 0.155 s
+2026-12-15 20:19:26.252-03:00 | pid=27419   | worker    | bloco 5 concluído: 1000000 iterações, 785475 hits, 0.156 s
+2026-12-15 20:19:26.256-03:00 | pid=27416   | worker    | bloco 2 concluído: 1000000 iterações, 785175 hits, 0.161 s
+2026-12-15 20:19:26.267-03:00 | pid=27417   | worker    | bloco 3 concluído: 1000000 iterações, 785133 hits, 0.173 s
+2026-12-15 20:19:26.269-03:00 | pid=27421   | worker    | bloco 7 concluído: 1000000 iterações, 785251 hits, 0.171 s
+2026-12-15 20:19:26.277-03:00 | pid=27420   | worker    | bloco 6 concluído: 1000000 iterações, 785173 hits, 0.182 s
+2026-12-15 20:19:26.281-03:00 | pid=27424   | worker    | bloco 10 concluído: 1000000 iterações, 786027 hits, 0.172 s
+2026-12-15 20:19:26.291-03:00 | pid=27418   | worker    | bloco 4 concluído: 1000000 iterações, 785840 hits, 0.196 s
+2026-12-15 20:19:26.292-03:00 | pid=27423   | worker    | bloco 9 concluído: 1000000 iterações, 785745 hits, 0.187 s
+2026-12-15 20:19:26.311-03:00 | pid=27422   | worker    | bloco 8 concluído: 1000000 iterações, 785456 hits, 0.212 s
+2026-12-15 20:19:26.346-03:00 | pid=27412   | principal | progresso  10.0% | blocos 10/100 | pi parcial 3.141938
+2026-12-15 20:19:26.420-03:00 | pid=27419   | worker    | bloco 12 concluído: 1000000 iterações, 785724 hits, 0.168 s
+2026-12-15 20:19:26.433-03:00 | pid=27416   | worker    | bloco 13 concluído: 1000000 iterações, 785285 hits, 0.176 s
+2026-12-15 20:19:26.439-03:00 | pid=27415   | worker    | bloco 11 concluído: 1000000 iterações, 784742 hits, 0.189 s
+2026-12-15 20:19:26.458-03:00 | pid=27421   | worker    | bloco 15 concluído: 1000000 iterações, 785229 hits, 0.188 s
+2026-12-15 20:19:26.472-03:00 | pid=27418   | worker    | bloco 18 concluído: 1000000 iterações, 785305 hits, 0.180 s
+2026-12-15 20:19:26.473-03:00 | pid=27417   | worker    | bloco 14 concluído: 1000000 iterações, 785052 hits, 0.205 s
+2026-12-15 20:19:26.474-03:00 | pid=27420   | worker    | bloco 16 concluído: 1000000 iterações, 784503 hits, 0.196 s
+2026-12-15 20:19:26.482-03:00 | pid=27424   | worker    | bloco 17 concluído: 1000000 iterações, 784254 hits, 0.201 s
+2026-12-15 20:19:26.483-03:00 | pid=27423   | worker    | bloco 19 concluído: 1000000 iterações, 785812 hits, 0.190 s
+2026-12-15 20:19:26.516-03:00 | pid=27422   | worker    | bloco 20 concluído: 1000000 iterações, 785433 hits, 0.204 s
+2026-12-15 20:19:26.597-03:00 | pid=27412   | principal | progresso  20.0% | blocos 20/100 | pi parcial 3.141237
+2026-12-15 20:19:26.619-03:00 | pid=27416   | worker    | bloco 22 concluído: 1000000 iterações, 785498 hits, 0.186 s
+2026-12-15 20:19:26.621-03:00 | pid=27419   | worker    | bloco 21 concluído: 1000000 iterações, 785518 hits, 0.197 s
+2026-12-15 20:19:26.631-03:00 | pid=27415   | worker    | bloco 23 concluído: 1000000 iterações, 785377 hits, 0.192 s
+2026-12-15 20:19:26.638-03:00 | pid=27421   | worker    | bloco 24 concluído: 1000000 iterações, 785739 hits, 0.180 s
+2026-12-15 20:19:26.642-03:00 | pid=27417   | worker    | bloco 26 concluído: 1000000 iterações, 784833 hits, 0.170 s
+2026-12-15 20:19:26.643-03:00 | pid=27423   | worker    | bloco 29 concluído: 1000000 iterações, 785249 hits, 0.160 s
+2026-12-15 20:19:26.650-03:00 | pid=27420   | worker    | bloco 27 concluído: 1000000 iterações, 785907 hits, 0.176 s
+2026-12-15 20:19:26.659-03:00 | pid=27418   | worker    | bloco 25 concluído: 1000000 iterações, 785267 hits, 0.187 s
+2026-12-15 20:19:26.678-03:00 | pid=27424   | worker    | bloco 28 concluído: 1000000 iterações, 785817 hits, 0.196 s
+2026-12-15 20:19:26.710-03:00 | pid=27422   | worker    | bloco 30 concluído: 1000000 iterações, 785606 hits, 0.194 s
+2026-12-15 20:19:26.798-03:00 | pid=27419   | worker    | bloco 32 concluído: 1000000 iterações, 785941 hits, 0.177 s
+2026-12-15 20:19:26.807-03:00 | pid=27416   | worker    | bloco 31 concluído: 1000000 iterações, 785533 hits, 0.188 s
+2026-12-15 20:19:26.811-03:00 | pid=27420   | worker    | bloco 37 concluído: 1000000 iterações, 784655 hits, 0.160 s
+2026-12-15 20:19:26.815-03:00 | pid=27415   | worker    | bloco 33 concluído: 1000000 iterações, 785986 hits, 0.183 s
+2026-12-15 20:19:26.826-03:00 | pid=27421   | worker    | bloco 34 concluído: 1000000 iterações, 785168 hits, 0.187 s
+2026-12-15 20:19:26.835-03:00 | pid=27423   | worker    | bloco 36 concluído: 1000000 iterações, 785245 hits, 0.192 s
+2026-12-15 20:19:26.838-03:00 | pid=27418   | worker    | bloco 38 concluído: 1000000 iterações, 784797 hits, 0.178 s
+2026-12-15 20:19:26.839-03:00 | pid=27417   | worker    | bloco 35 concluído: 1000000 iterações, 784980 hits, 0.196 s
+2026-12-15 20:19:26.848-03:00 | pid=27412   | principal | progresso  38.0% | blocos 38/100 | pi parcial 3.141400
+2026-12-15 20:19:26.862-03:00 | pid=27424   | worker    | bloco 39 concluído: 1000000 iterações, 785823 hits, 0.183 s
+2026-12-15 20:19:26.892-03:00 | pid=27422   | worker    | bloco 40 concluído: 1000000 iterações, 785456 hits, 0.182 s
+2026-12-15 20:19:26.984-03:00 | pid=27420   | worker    | bloco 43 concluído: 1000000 iterações, 785175 hits, 0.172 s
+2026-12-15 20:19:26.988-03:00 | pid=27419   | worker    | bloco 41 concluído: 1000000 iterações, 785886 hits, 0.189 s
+2026-12-15 20:19:26.995-03:00 | pid=27416   | worker    | bloco 42 concluído: 1000000 iterações, 786089 hits, 0.187 s
+2026-12-15 20:19:26.997-03:00 | pid=27415   | worker    | bloco 44 concluído: 1000000 iterações, 785964 hits, 0.181 s
+2026-12-15 20:19:27.006-03:00 | pid=27421   | worker    | bloco 45 concluído: 1000000 iterações, 785866 hits, 0.180 s
+2026-12-15 20:19:27.020-03:00 | pid=27423   | worker    | bloco 46 concluído: 1000000 iterações, 785654 hits, 0.184 s
+2026-12-15 20:19:27.035-03:00 | pid=27417   | worker    | bloco 48 concluído: 1000000 iterações, 785876 hits, 0.196 s
+2026-12-15 20:19:27.039-03:00 | pid=27418   | worker    | bloco 47 concluído: 1000000 iterações, 785264 hits, 0.200 s
+2026-12-15 20:19:27.049-03:00 | pid=27424   | worker    | bloco 49 concluído: 1000000 iterações, 784911 hits, 0.187 s
+2026-12-15 20:19:27.077-03:00 | pid=27422   | worker    | bloco 50 concluído: 1000000 iterações, 787110 hits, 0.185 s
+2026-12-15 20:19:27.100-03:00 | pid=27412   | principal | progresso  50.0% | blocos 50/100 | pi parcial 3.141790
+2026-12-15 20:19:27.171-03:00 | pid=27419   | worker    | bloco 52 concluído: 1000000 iterações, 785490 hits, 0.183 s
+2026-12-15 20:19:27.189-03:00 | pid=27420   | worker    | bloco 51 concluído: 1000000 iterações, 785793 hits, 0.206 s
+2026-12-15 20:19:27.191-03:00 | pid=27421   | worker    | bloco 55 concluído: 1000000 iterações, 785698 hits, 0.184 s
+2026-12-15 20:19:27.196-03:00 | pid=27423   | worker    | bloco 56 concluído: 1000000 iterações, 785083 hits, 0.176 s
+2026-12-15 20:19:27.197-03:00 | pid=27415   | worker    | bloco 54 concluído: 1000000 iterações, 785869 hits, 0.200 s
+2026-12-15 20:19:27.203-03:00 | pid=27416   | worker    | bloco 53 concluído: 1000000 iterações, 785586 hits, 0.207 s
+2026-12-15 20:19:27.212-03:00 | pid=27418   | worker    | bloco 58 concluído: 1000000 iterações, 785028 hits, 0.173 s
+2026-12-15 20:19:27.223-03:00 | pid=27417   | worker    | bloco 57 concluído: 1000000 iterações, 785666 hits, 0.187 s
+2026-12-15 20:19:27.239-03:00 | pid=27422   | worker    | bloco 60 concluído: 1000000 iterações, 785782 hits, 0.161 s
+2026-12-15 20:19:27.244-03:00 | pid=27424   | worker    | bloco 59 concluído: 1000000 iterações, 786340 hits, 0.194 s
+2026-12-15 20:19:27.350-03:00 | pid=27419   | worker    | bloco 61 concluído: 1000000 iterações, 785309 hits, 0.178 s
+2026-12-15 20:19:27.350-03:00 | pid=27412   | principal | progresso  61.0% | blocos 61/100 | pi parcial 3.141903
+2026-12-15 20:19:27.365-03:00 | pid=27423   | worker    | bloco 64 concluído: 1000000 iterações, 786009 hits, 0.169 s
+2026-12-15 20:19:27.393-03:00 | pid=27421   | worker    | bloco 63 concluído: 1000000 iterações, 785395 hits, 0.202 s
+2026-12-15 20:19:27.394-03:00 | pid=27416   | worker    | bloco 66 concluído: 1000000 iterações, 785235 hits, 0.190 s
+2026-12-15 20:19:27.394-03:00 | pid=27420   | worker    | bloco 62 concluído: 1000000 iterações, 785414 hits, 0.205 s
+2026-12-15 20:19:27.401-03:00 | pid=27418   | worker    | bloco 67 concluído: 1000000 iterações, 785902 hits, 0.189 s
+2026-12-15 20:19:27.403-03:00 | pid=27417   | worker    | bloco 68 concluído: 1000000 iterações, 785797 hits, 0.179 s
+2026-12-15 20:19:27.409-03:00 | pid=27415   | worker    | bloco 65 concluído: 1000000 iterações, 785773 hits, 0.211 s
+2026-12-15 20:19:27.417-03:00 | pid=27422   | worker    | bloco 69 concluído: 1000000 iterações, 784964 hits, 0.178 s
+2026-12-15 20:19:27.442-03:00 | pid=27424   | worker    | bloco 70 concluído: 1000000 iterações, 785405 hits, 0.197 s
+2026-12-15 20:19:27.512-03:00 | pid=27419   | worker    | bloco 71 concluído: 1000000 iterações, 784792 hits, 0.162 s
+2026-12-15 20:19:27.547-03:00 | pid=27423   | worker    | bloco 72 concluído: 1000000 iterações, 785935 hits, 0.181 s
+2026-12-15 20:19:27.558-03:00 | pid=27421   | worker    | bloco 73 concluído: 1000000 iterações, 784878 hits, 0.165 s
+2026-12-15 20:19:27.572-03:00 | pid=27422   | worker    | bloco 79 concluído: 1000000 iterações, 785861 hits, 0.154 s
+2026-12-15 20:19:27.576-03:00 | pid=27417   | worker    | bloco 77 concluído: 1000000 iterações, 785265 hits, 0.172 s
+2026-12-15 20:19:27.582-03:00 | pid=27418   | worker    | bloco 76 concluído: 1000000 iterações, 785986 hits, 0.180 s
+2026-12-15 20:19:27.597-03:00 | pid=27415   | worker    | bloco 78 concluído: 1000000 iterações, 785999 hits, 0.188 s
+2026-12-15 20:19:27.601-03:00 | pid=27412   | principal | progresso  77.0% | blocos 77/100 | pi parcial 3.141955
+2026-12-15 20:19:27.601-03:00 | pid=27420   | worker    | bloco 75 concluído: 1000000 iterações, 785303 hits, 0.201 s
+2026-12-15 20:19:27.607-03:00 | pid=27416   | worker    | bloco 74 concluído: 1000000 iterações, 784662 hits, 0.212 s
+2026-12-15 20:19:27.622-03:00 | pid=27424   | worker    | bloco 80 concluído: 1000000 iterações, 785031 hits, 0.179 s
+2026-12-15 20:19:27.707-03:00 | pid=27419   | worker    | bloco 81 concluído: 1000000 iterações, 785803 hits, 0.195 s
+2026-12-15 20:19:27.745-03:00 | pid=27423   | worker    | bloco 82 concluído: 1000000 iterações, 785399 hits, 0.198 s
+2026-12-15 20:19:27.762-03:00 | pid=27421   | worker    | bloco 83 concluído: 1000000 iterações, 785995 hits, 0.204 s
+2026-12-15 20:19:27.766-03:00 | pid=27422   | worker    | bloco 84 concluído: 1000000 iterações, 785300 hits, 0.194 s
+2026-12-15 20:19:27.781-03:00 | pid=27417   | worker    | bloco 85 concluído: 1000000 iterações, 785709 hits, 0.205 s
+2026-12-15 20:19:27.787-03:00 | pid=27418   | worker    | bloco 86 concluído: 1000000 iterações, 785996 hits, 0.205 s
+2026-12-15 20:19:27.800-03:00 | pid=27415   | worker    | bloco 87 concluído: 1000000 iterações, 785699 hits, 0.203 s
+2026-12-15 20:19:27.802-03:00 | pid=27420   | worker    | bloco 88 concluído: 1000000 iterações, 785321 hits, 0.200 s
+2026-12-15 20:19:27.814-03:00 | pid=27424   | worker    | bloco 90 concluído: 1000000 iterações, 784475 hits, 0.192 s
+2026-12-15 20:19:27.814-03:00 | pid=27416   | worker    | bloco 89 concluído: 1000000 iterações, 785834 hits, 0.206 s
+2026-12-15 20:19:27.851-03:00 | pid=27412   | principal | progresso  90.0% | blocos 90/100 | pi parcial 3.141918
+2026-12-15 20:19:27.895-03:00 | pid=27419   | worker    | bloco 91 concluído: 1000000 iterações, 784826 hits, 0.188 s
+2026-12-15 20:19:27.926-03:00 | pid=27423   | worker    | bloco 92 concluído: 1000000 iterações, 785716 hits, 0.181 s
+2026-12-15 20:19:27.936-03:00 | pid=27421   | worker    | bloco 93 concluído: 1000000 iterações, 785683 hits, 0.173 s
+2026-12-15 20:19:27.940-03:00 | pid=27422   | worker    | bloco 94 concluído: 1000000 iterações, 785482 hits, 0.173 s
+2026-12-15 20:19:27.951-03:00 | pid=27417   | worker    | bloco 95 concluído: 1000000 iterações, 785540 hits, 0.170 s
+2026-12-15 20:19:27.961-03:00 | pid=27420   | worker    | bloco 98 concluído: 1000000 iterações, 785290 hits, 0.159 s
+2026-12-15 20:19:27.961-03:00 | pid=27418   | worker    | bloco 96 concluído: 1000000 iterações, 785416 hits, 0.174 s
+2026-12-15 20:19:27.971-03:00 | pid=27415   | worker    | bloco 97 concluído: 1000000 iterações, 785880 hits, 0.170 s
+2026-12-15 20:19:27.976-03:00 | pid=27424   | worker    | bloco 99 concluído: 1000000 iterações, 785006 hits, 0.161 s
+2026-12-15 20:19:27.984-03:00 | pid=27416   | worker    | bloco 100 concluído: 1000000 iterações, 785626 hits, 0.170 s
+2026-12-15 20:19:27.989-03:00 | pid=27412   | principal | progresso 100.0% | blocos 100/100 | pi parcial 3.141905
+2026-12-15 20:19:27.989-03:00 | pid=27412   | principal | fim: pi = 3.14190476 em 2.027 s

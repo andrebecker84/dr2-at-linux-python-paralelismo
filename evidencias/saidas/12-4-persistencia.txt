@@ -1,0 +1,46 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 12 · Tarefa 3: parâmetros no run, log persistido e encerramento limpo'
+Exercício 12 · Tarefa 3: parâmetros no run, log persistido e encerramento limpo
+becker@alienwarePC  ~/DR2_AT
+❯ docker rm dr2-at-ex12; docker ps -a --filter name=dr2-at-ex12 -q | wc -l
+dr2-at-ex12
+0
+becker@alienwarePC  ~/DR2_AT  0s
+❯ tail -n 2 evidencias/logs_container/monte_carlo.log
+2026-12-15 23:35:04.520+00:00 | pid=7       | principal | progresso 100.0% | blocos 1400/1400 | pi parcial 3.141576
+2026-12-15 23:35:04.520+00:00 | pid=7       | principal | fim: pi = 3.14157570 em 108.886 s
+becker@alienwarePC  ~/DR2_AT
+❯ docker run -d --init --name dr2-at-ex12 -v "$PWD/evidencias/logs_container:/app/logs" dr2-at-montecarlo:1.0 --samples 900_
+000_000 --workers 4 --n-tasks 300 | cut -c1-12; sleep 4
+0f7d169ead95
+becker@alienwarePC  ~/DR2_AT  4s
+❯ docker stop dr2-at-ex12; docker inspect -f 'código de saída {{.State.ExitCode}}' dr2-at-ex12; docker logs dr2-at-ex12 | ta
+il -n 2; docker rm dr2-at-ex12
+dr2-at-ex12
+código de saída 143
+
+  interrompido por SIGTERM: Pool encerrado e log fechado
+dr2-at-ex12
+becker@alienwarePC  ~/DR2_AT  0s
+❯ tail -n 1 evidencias/logs_container/monte_carlo.log
+2026-12-15 23:35:15.922+00:00 | pid=7       | principal | interrompido por sinal | progresso  10.7% | blocos 32/300 | pi par
+cial 3.141658
+becker@alienwarePC  ~/DR2_AT
+❯ date; docker run --rm --entrypoint date dr2-at-montecarlo:1.0
+Tue Dec 15 20:35:18 -03 2026
+Tue Dec 15 23:35:18 UTC 2026
+becker@alienwarePC  ~/DR2_AT  0s
+❯ docker run --rm --init dr2-at-montecarlo:1.0 --modo comparar --samples 100_000_000 --workers 10 --n-tasks 100
+Monte Carlo para π | container 1aebc7c7997c | Python 3.15.3 (GCC) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 7 | amostras 100.000.000 | semente 42
+  10 workers (forkserver) | n_tasks 100 | chunk_size 1.000.000 | 20 tarefas asyncio | log logs/monte_carlo.log
+
+  versão       π estimado        erro   erro/σ   tempo (s)   milhões/s
+  serial       3.14173224   +1.40e-04     0.85      12.371         8.1
+  paralela     3.14190476   +3.12e-04     1.90       2.727        36.7
+
+  speedup 4.54x com 10 workers | eficiência 45% | diferença entre as estimativas 1.73e-04
+  blocos por worker (PID:blocos)  10:10 11:10 12:10 13:10 14:10 15:10 16:10 17:10 18:10 19:10
+  asyncio: 20 tarefas, 375 ciclos | atraso do laço: mediana 0.70 ms, p99 3.87 ms, máximo 10.83 ms
+becker@alienwarePC  ~/DR2_AT  15s
+❯

@@ -1,0 +1,43 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 12 · Tarefas 4 e 5: limite de CPU por cota e por conjunto'
+Exercício 12 · Tarefas 4 e 5: limite de CPU por cota e por conjunto
+becker@alienwarePC  ~/DR2_AT
+❯ docker run --rm --init --cpus 4 --entrypoint sh dr2-at-montecarlo:1.0 -c 'python3 monte_carlo_pi.py --modo comparar --samp
+les 100_000_000 --n-tasks 100 --workers 10; cat /sys/fs/cgroup/cpu.max; grep -E "^nr_|throttled" /sys/fs/cgroup/cpu.stat'
+Monte Carlo para π | container 0623a2673947 | Python 3.15.3 (GCC) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 8 | amostras 100.000.000 | semente 42
+  10 workers (forkserver) | n_tasks 100 | chunk_size 1.000.000 | 20 tarefas asyncio | log logs/monte_carlo.log
+
+  versão       π estimado        erro   erro/σ   tempo (s)   milhões/s
+  serial       3.14173224   +1.40e-04     0.85      12.604         7.9
+  paralela     3.14190476   +3.12e-04     1.90       5.282        18.9
+
+  speedup 2.39x com 10 workers | eficiência 24% | diferença entre as estimativas 1.73e-04
+  blocos por worker (PID:blocos)  11:10 12:10 13:10 14:10 15:10 16:10 17:10 18:10 19:10 20:10
+  asyncio: 20 tarefas, 634 ciclos | atraso do laço: mediana 20.53 ms, p99 65.76 ms, máximo 76.08 ms
+400000 100000
+nr_periods 185
+nr_throttled 49
+throttled_usec 28192249
+nr_bursts 0
+becker@alienwarePC  ~/DR2_AT  18s
+❯ docker run --rm --init --cpuset-cpus 0-3 --entrypoint sh dr2-at-montecarlo:1.0 -c 'python3 monte_carlo_pi.py --modo compar
+ar --samples 100_000_000 --n-tasks 100 ; cat /sys/fs/cgroup/cpu.max; grep -E "^nr_|throttled" /sys/fs/cgroup/cpu.stat'
+Monte Carlo para π | container 7aedb3d39a95 | Python 3.15.3 (GCC) | kernel 6.18.58.1-microsoft-standard-WSL2 | 4 CPUs
+  processo principal PID 8 | amostras 100.000.000 | semente 42
+  4 workers (forkserver) | n_tasks 100 | chunk_size 1.000.000 | 20 tarefas asyncio | log logs/monte_carlo.log
+
+  versão       π estimado        erro   erro/σ   tempo (s)   milhões/s
+  serial       3.14173224   +1.40e-04     0.85      12.461         8.0
+  paralela     3.14190476   +3.12e-04     1.90       4.436        22.5
+
+  speedup 2.81x com 4 workers | eficiência 70% | diferença entre as estimativas 1.73e-04
+  blocos por worker (PID:blocos)  11:25 12:25 13:25 14:25
+  asyncio: 20 tarefas, 668 ciclos | atraso do laço: mediana 0.69 ms, p99 3.65 ms, máximo 6.52 ms
+max 100000
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+becker@alienwarePC  ~/DR2_AT  17s
+❯

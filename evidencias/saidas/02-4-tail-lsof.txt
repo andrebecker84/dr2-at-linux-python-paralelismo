@@ -1,0 +1,31 @@
+becker@alienwarePC /var/log
+❯ tail -n 3 -f /var/log/syslog | cut -c1-115
+2026-12-15T19:39:31.733941-03:00 alienwarePC systemd[1]: Finished apt-daily.service - Daily apt download activities
+2026-12-15T19:39:31.734285-03:00 alienwarePC systemd[1]: apt-daily.service: Consumed 5.613s CPU time over 8.265s wa
+2026-12-15T19:39:40.500982-03:00 alienwarePC wsl-pro-service[2039]: #033[33mWARNING#033[0m Daemon: could not connec
+2026-12-15T19:40:40.561297-03:00 alienwarePC wsl-pro-service[2039]: #033[33mWARNING#033[0m Daemon: could not connec
+2026-12-15T19:41:13.874405-03:00 alienwarePC dr2-at: mensagem de teste do Ex. 2
+
+-------- painel seguinte --------
+
+root@alienwarePC /home/becker/DR2_AT
+❯ echo 'Exercício 2 · Tarefa 3: leitura contínua com tail -f'
+Exercício 2 · Tarefa 3: leitura contínua com tail -f
+root@alienwarePC /home/becker/DR2_AT
+❯ logger -t dr2-at "mensagem de teste do Ex. 2"
+root@alienwarePC /home/becker/DR2_AT
+❯ lsof /var/log/syslog
+COMMAND   PID   USER FD   TYPE DEVICE SIZE/OFF  NODE NAME
+rsyslogd  173 syslog 7w   REG   8,80   215598 25953 /var/log/syslog
+tail     6625 becker 6r   REG   8,80   215598 25953 /var/log/syslog
+root@alienwarePC /home/becker/DR2_AT
+❯ ps -o pid,ppid,user,stat,wchan:22,pcpu,args -p (pgrep -d, -x tail)
+    PID    PPID USER     STAT WCHAN                  %CPU COMMAND
+   6625    5056 becker   Sl+  futex_do_wait           0.0 tail -n 3 -f /var/log/syslog
+root@alienwarePC /home/becker/DR2_AT
+❯ grep -E 'rchar|syscr|read_bytes' /proc/(pgrep -x tail)/io
+rchar: 88096
+syscr: 36
+read_bytes: 0
+root@alienwarePC /home/becker/DR2_AT
+❯

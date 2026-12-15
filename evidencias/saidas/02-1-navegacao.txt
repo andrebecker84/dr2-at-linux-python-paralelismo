@@ -1,0 +1,45 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 2 · Tarefa 1: diretórios de configuração e de logs'
+Exercício 2 · Tarefa 1: diretórios de configuração e de logs
+becker@alienwarePC  ~/DR2_AT
+❯ cd /etc; pwd
+/etc
+becker@alienwarePC /etc
+❯ command ls -ld passwd shadow fstab hostname wsl.conf apt ssh systemd
+drwxr-xr-x 8 root root   4096 Nov 14 14:19 apt
+-rw-r--r-- 1 root root     37 Feb  9  2026 fstab
+-rw-r--r-- 1 root root     12 Dec 15 19:00 hostname
+-rw-r--r-- 1 root root   1430 Oct 31 16:04 passwd
+-rw-r----- 1 root shadow  802 Oct 31 16:04 shadow
+drwxr-xr-x 3 root root   4096 Nov 14 14:19 ssh
+drwxr-xr-x 7 root root   4096 Nov 14 14:16 systemd
+-rw-r--r-- 1 root root    164 Oct 27 15:06 wsl.conf
+becker@alienwarePC /etc
+❯ cd /var/log; pwd
+/var/log
+becker@alienwarePC /var/log
+❯ command ls -lt | head -n 12
+total 4708
+-rw-r-----  1 syslog    adm              215216 Dec 15 19:39 syslog
+-rw-r-----  1 syslog    adm              109771 Dec 15 19:37 kern.log
+-rw-r-----  1 syslog    adm                8064 Dec 15 19:17 auth.log
+-rw-r-----  1 root      adm               35618 Dec 15 19:00 dmesg
+-rw-rw-r--  1 root      utmp               2688 Dec 15 19:00 wtmp
+-rw-r--r--  1 root      root             109605 Dec 15 18:50 dpkg.log
+drwxr-xr-x  2 root      root               4096 Dec 15 18:50 apt
+-rw-r--r--  1 root      root               1541 Dec 15 17:58 alternatives.log
+-rw-r-----  1 root      adm               35607 Dec 15 17:46 dmesg.0
+-rw-r-----  1 syslog    adm             1057604 Dec 14 17:02 syslog.1
+-rw-r-----  1 syslog    adm               44313 Dec 14 16:57 auth.log.1
+becker@alienwarePC /var/log
+❯ du -sh /etc /var/log 2>/dev/null
+4.6M    /etc
+96M     /var/log
+becker@alienwarePC /var/log
+❯ type -a bash; command ls -l /usr/bin/bash /usr/bin/zcat
+bash is /usr/bin/bash
+bash is /bin/bash
+-rwxr-xr-x 1 root root 1540520 Feb 13  2026 /usr/bin/bash
+-rwxr-xr-x 1 root root    1904 Jul  3 08:51 /usr/bin/zcat
+becker@alienwarePC /var/log
+❯

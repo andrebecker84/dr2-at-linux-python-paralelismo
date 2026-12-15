@@ -1,0 +1,31 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 1 · Tarefa 1: data, uptime, memória e disco'
+Exercício 1 · Tarefa 1: data, uptime, memória e disco
+becker@alienwarePC  ~/DR2_AT
+❯ date
+Tue Dec 15 19:40:06 -03 2026
+becker@alienwarePC  ~/DR2_AT
+❯ uptime
+ 19:40:07 up 39 min,  2 users,  load average: 0.03, 0.72, 0.70
+becker@alienwarePC  ~/DR2_AT
+❯ cat /proc/loadavg
+0.03 0.72 0.70 1/439 5272
+becker@alienwarePC  ~/DR2_AT
+❯ nproc
+10
+becker@alienwarePC  ~/DR2_AT
+❯ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.1Gi        12Gi        66Mi       1.1Gi        13Gi
+Swap:          4.0Gi          0B       4.0Gi
+becker@alienwarePC  ~/DR2_AT
+❯ df -hT / /mnt/c
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdf       ext4 1007G  8.5G  948G   1% /
+C:\            9p    935G  714G  221G  77% /mnt/c
+becker@alienwarePC  ~/DR2_AT
+❯ df -hi /
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/sdf          64M  213K   64M    1% /
+becker@alienwarePC  ~/DR2_AT
+❯

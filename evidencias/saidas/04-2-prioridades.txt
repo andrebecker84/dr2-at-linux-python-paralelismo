@@ -1,0 +1,39 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 4 · Tarefa 2: processos, classes e prioridades'
+Exercício 4 · Tarefa 2: processos, classes e prioridades
+becker@alienwarePC  ~/DR2_AT
+❯ ps -eo pid,user:16,cls,rtprio,pri,ni,psr,stat,comm --sort=ni | head -n 12
+    PID USER             CLS RTPRIO PRI  NI PSR STAT COMMAND
+     44 root              TS      -  20  -1   0 S<s  systemd-journal
+      1 root              TS      -  19   0   6 Ss   systemd
+      2 root              TS      -  19   0   0 Sl   init-systemd(Ub
+      3 root              TS      -  19   0   9 S    init-watcher
+      7 root              TS      -  19   0   9 Sl   init
+     84 systemd-resolve   TS      -  19   0   2 Ss   systemd-resolve
+     90 root              TS      -  19   0   8 Ss   systemd-udevd
+    108 root              TS      -  19   0   5 Ss   cron
+    109 messagebus        TS      -  19   0   7 Ss   dbus-daemon
+    118 root              TS      -  19   0   0 Ss   systemd-logind
+    171 root              TS      -  19   0   5 Ss+  agetty
+becker@alienwarePC  ~/DR2_AT
+❯ ps -eo cls,ni --no-headers | sort | uniq -c
+     37  TS   0
+      1  TS  -1
+becker@alienwarePC  ~/DR2_AT
+❯ chrt -m
+SCHED_OTHER min/max priority    : 0/0
+SCHED_FIFO min/max priority     : 1/99
+SCHED_RR min/max priority       : 1/99
+SCHED_BATCH min/max priority    : 0/0
+SCHED_IDLE min/max priority     : 0/0
+SCHED_DEADLINE min/max priority : 0/0
+becker@alienwarePC  ~/DR2_AT
+❯ chrt -p 1
+pid 1's current scheduling policy: SCHED_OTHER
+pid 1's current scheduling priority: 0
+pid 1's current runtime parameter: 2800000
+becker@alienwarePC  ~/DR2_AT
+❯ ulimit -e
+0
+becker@alienwarePC  ~/DR2_AT
+❯

@@ -1,0 +1,49 @@
+becker@alienwarePC  ~/DR2_AT
+❯ docker run -it --init --name dr2-at-ex12 -v "$PWD/evidencias/logs_container:/app/logs" dr2-at-montecarlo:1.0 --workers 8 -
+-n-tasks 1400 --chunk-size 3_000_000
+Monte Carlo para π | container be9de6346ea2 | Python 3.15.3 (GCC) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 7 | amostras 4.200.000.000 | semente 42
+  8 workers (forkserver) | n_tasks 1.400 | chunk_size 3.000.000 | 20 tarefas asyncio | log logs/monte_carlo.log
+  progresso  11.4% | blocos 160/1400 | pi parcial 3.141591
+
+-------- painel seguinte --------
+
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 12 · Tarefa 4: o container visto do Ubuntu'
+Exercício 12 · Tarefa 4: o container visto do Ubuntu
+becker@alienwarePC  ~/DR2_AT
+❯ docker top dr2-at-ex12 -o pid,ppid,user,stat,pcpu,rss,comm | column -t
+PID    PPID   USER  STAT  %CPU  RSS    COMMAND
+24079  24055  1000  Ss    0.2   692    docker-init
+24093  24079  1000  Sl+   9.5   34112  mc-principal
+24094  24093  1000  S+    2.5   18168  python3
+24095  24093  1000  S+    6.4   30376  python3
+24096  24095  1000  R+    99.8  25560  mc-worker
+24097  24095  1000  R+    99.5  25560  mc-worker
+24098  24095  1000  R+    99.8  25560  mc-worker
+24099  24095  1000  R+    100   25560  mc-worker
+24100  24095  1000  R+    99.8  25560  mc-worker
+24101  24095  1000  R+    99.8  25560  mc-worker
+24102  24095  1000  R+    99.8  25560  mc-worker
+24103  24095  1000  R+    99.8  25560  mc-worker
+becker@alienwarePC  ~/DR2_AT
+❯ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.PIDs}}' dr2-at-ex12
+NAME          CPU %     MEM USAGE / LIMIT     PIDS
+dr2-at-ex12   791.11%   132.2MiB / 15.62GiB   15
+becker@alienwarePC  ~/DR2_AT  1s
+❯ pgrep -c "^mc-"; cat /proc/loadavg
+0
+1.94 2.70 2.17 9/479 33212
+becker@alienwarePC  ~/DR2_AT
+❯ tail -n 3 evidencias/logs_container/monte_carlo.log | cut -c1-122
+2026-12-15 23:33:26.347+00:00 | pid=17      | worker    | bloco 128 concluído: 3000000 iterações, 2355881 hits, 0.572 s
+2026-12-15 23:33:26.420+00:00 | pid=7       | principal | progresso   9.1% | blocos 128/1400 | pi parcial 3.141626
+2026-12-15 23:33:26.608+00:00 | pid=12      | worker    | bloco 129 concluído: 3000000 iterações, 2355264 hits, 0.597 s
+becker@alienwarePC  ~/DR2_AT
+❯ command ls -l evidencias/logs_container
+total 252
+-rw-r--r-- 1 becker becker   1828 Dec 15 20:30 escala_container.json
+-rw-r--r-- 1 becker becker   1840 Dec 15 20:30 escala_py_host.json
+-rw-r--r-- 1 becker becker 248240 Dec 15 20:33 monte_carlo.log
+becker@alienwarePC  ~/DR2_AT
+❯

@@ -1,0 +1,50 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 9 · Tarefa 3: controle pelo host (kill) e pelo Docker'
+Exercício 9 · Tarefa 3: controle pelo host (kill) e pelo Docker
+becker@alienwarePC  ~/DR2_AT
+❯ docker ps --filter name=dr2-at-ex09 --format '{{.Status}}'
+Up 29 seconds
+becker@alienwarePC  ~/DR2_AT
+❯ docker stats --no-stream --format '{{.Name}} {{.CPUPerc}}' dr2-at-ex09
+dr2-at-ex09 0.00%
+becker@alienwarePC  ~/DR2_AT  1s
+❯ docker stats --no-stream --format '{{.Name}} {{.CPUPerc}}' dr2-at-ex09
+dr2-at-ex09 50.08%
+becker@alienwarePC  ~/DR2_AT  1s
+❯ docker pause dr2-at-ex09; docker ps --filter name=dr2-at-ex09 --format '{{.Status}}'
+dr2-at-ex09
+Up 37 seconds (Paused)
+becker@alienwarePC  ~/DR2_AT  0s
+❯ docker unpause dr2-at-ex09; time docker stop dr2-at-ex09
+dr2-at-ex09
+dr2-at-ex09
+
+________________________________________________________
+Executed in  294.15 millis    fish           external
+   usr time   18.38 millis    1.51 millis   16.87 millis
+   sys time   22.50 millis    0.00 millis   22.50 millis
+
+becker@alienwarePC  ~/DR2_AT  0s
+❯ docker inspect -f 'saída {{.State.ExitCode}}, OOM {{.State.OOMKilled}}' dr2-at-ex09
+saída 143, OOM false
+becker@alienwarePC  ~/DR2_AT
+❯ docker rm dr2-at-ex09
+dr2-at-ex09
+becker@alienwarePC  ~/DR2_AT  0s
+❯
+
+-------- painel seguinte --------
+
+/ # kill -STOP $P; sleep 1; grep State /proc/$P/status
+State:  T (stopped)
+/ # kill -CONT $P; sleep 1; grep State /proc/$P/status
+State:  R (running)
+/ # sleep 1; grep State /proc/$P/status; cat $CG/cgroup.freeze $CG/cgroup.events
+State:  S (sleeping)
+1
+populated 1
+frozen 1
+/ # ls -d /proc/$P $CG
+ls: /proc/18259: No such file or directory
+ls: /sys/fs/cgroup/docker/e7db78f1de2ce246a6ec82881a5a5aad4b388a2f946fe86de92d72cdbeafdf63: No such file or directory
+/ #

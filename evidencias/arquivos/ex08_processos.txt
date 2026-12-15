@@ -1,0 +1,29 @@
+esperando o processo apt-get...
+  T (ms)      PID     PPID  USUÁRIO  COMANDO
+       7    20574    20271  root      apt-get install -y sysstat
+     680    20691    20574  _apt      /usr/lib/apt/methods/http
+    3360    21136    20574  root      /bin/sh -c /usr/sbin/dpkg-preconfigure --apt || true
+    3360    21138    21136  root      /usr/bin/perl /usr/sbin/dpkg-preconfigure --apt
+    3482    21166    21138  root      /usr/bin/perl /usr/sbin/dpkg-preconfigure --apt
+    3482    21169    21166  root      /usr/lib/apt/apt-extracttemplates --tempdir /var/cache/debconf/tmp.ci /var/cache
+    3530    21179    21138  root      /bin/sh /var/cache/debconf/tmp.ci/sysstat.config.fb8YPd configure
+    3603    21197    20574  root      /usr/bin/dpkg --status-fd 46 --no-triggers --unpack --auto-deconfigure /var/cach
+    3747    21224    21197  root      /bin/sh /var/lib/dpkg/tmp.ci/preinst install
+    3961    21280    21269  root      /usr/bin/perl /usr/share/debconf/frontend /var/lib/dpkg/info/sysstat.postinst co
+    4104    21311    21280  root      /bin/sh /var/lib/dpkg/info/sysstat.postinst configure
+    4104    21316    21311  root      /bin/sh /usr/bin/ucf --three-way --debconf-ok /tmp/sstatb70IMsLEj.def /etc/defau
+    4150    21352    21316  root      dpkg-query --control-path ucf templates
+    4196    21372    21311  root      /bin/sh /usr/bin/ucfr sysstat /etc/default/sysstat
+    4243    21418    21311  root      /bin/sh /usr/bin/dpkg-maintscript-helper rm_conffile /etc/cron.d/sysstat 12.7.7-
+    4266    21429    21311  root      /usr/bin/perl /usr/bin/deb-systemd-helper unmask sysstat-collect.timer
+    4412    21456    21449  root      systemctl --root=/ --system --preset-mode=enable-only preset sysstat-collect.tim
+    4938    21556    21269  root      /bin/sh /var/lib/dpkg/info/man-db.postinst triggered /usr/share/man
+    4938    21558    21556  man       /usr/bin/mandb -pq
+    5231    21608    21558  man       /usr/bin/mandb -pq
+    5231    21611    21609  man       /usr/bin/mandb -pq
+    5495    21659    21658  man       /usr/bin/mandb -pq
+    5543    21671    21670  man       /usr/bin/mandb -pq
+    5786    21719    21717  man       /usr/bin/mandb -pq
+    6361    21819    20574  root      apt-get install -y sysstat
+    6361    21820    21819  root      sh -c -- /usr/bin/test -e /usr/share/dbus-1/system-services/org.freedesktop.Pack
+apt-get terminou

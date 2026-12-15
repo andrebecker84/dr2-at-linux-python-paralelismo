@@ -1,0 +1,46 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 11 · Tarefa 4: quanto se ganha com mais workers, e quanto custa cada bloco'
+Exercício 11 · Tarefa 4: quanto se ganha com mais workers, e quanto custa cada bloco
+becker@alienwarePC  ~/DR2_AT
+❯ python3 src/experimentos.py escala --saida evidencias/ex11_escala_host.json
+Experimento escala | host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs | mediana
+ de 5 rodadas
+  rodada 5/5 concluída
+
+  caso                          mediana (s)     mín     máx  1º caso ÷ caso  CPU principal (s)  atraso med / p99 (ms)
+  serial                              2.964   2.812   3.040           1.00x                  -                      -
+  1 workers                           2.916   2.795   3.039           1.02x              0.038                      -
+  2 workers                           1.522   1.485   1.764           1.95x              0.031                      -
+  4 workers                           0.896   0.873   0.969           3.31x              0.036                      -
+  5 workers                           0.768   0.746   0.947           3.86x              0.036                      -
+  6 workers                           0.695   0.687   0.815           4.27x              0.040                      -
+  8 workers                           0.613   0.579   0.744           4.84x              0.046                      -
+  10 workers                          0.585   0.536   0.693           5.06x              0.029                      -
+becker@alienwarePC  ~/DR2_AT  55s
+❯ python3 src/experimentos.py blocos --saida evidencias/ex11_blocos.json
+Experimento blocos | host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs | mediana
+ de 5 rodadas
+  rodada 5/5 concluída
+
+  caso                          mediana (s)     mín     máx  1º caso ÷ caso  CPU principal (s)  atraso med / p99 (ms)
+  n_tasks 80                          0.322   0.301   0.361           1.00x              0.039                      -
+  n_tasks 2                           0.818   0.787   0.879           0.39x              0.008                      -
+  n_tasks 10                          0.297   0.282   0.347           1.08x              0.017                      -
+  n_tasks 1000                        0.307   0.294   0.361           1.05x              0.186                      -
+  n_tasks 10000                       0.427   0.394   0.503           0.75x              0.438                      -
+  n_tasks 100000                      9.330   8.949   9.589           0.03x             11.874                      -
+becker@alienwarePC  ~/DR2_AT  57s
+❯ python3 src/experimentos.py coexistencia --saida evidencias/ex11_coexistencia.json
+Experimento coexistencia | host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs | m
+ediana de 5 rodadas
+  rodada 5/5 concluída
+
+  caso                          mediana (s)     mín     máx  1º caso ÷ caso  CPU principal (s)  atraso med / p99 (ms)
+  só o cálculo                        1.395   1.368   1.617           1.00x              0.031                      -
+  cálculo + log                       1.425   1.421   1.465           0.98x              0.029                      -
+  cálculo + 20 tarefas                1.412   1.391   1.442           0.99x              0.049            0.75 / 4.40
+  cálculo + log + 20 tarefas          1.434   1.413   1.483           0.97x              0.052            0.71 / 4.04
+  cálculo + log + 500 tarefas         1.448   1.433   1.532           0.96x              0.064            0.67 / 3.62
+  cálculo dentro do laço              0.727   0.725   0.760           1.92x                  -        587.36 / 677.36
+becker@alienwarePC  ~/DR2_AT  39s
+❯

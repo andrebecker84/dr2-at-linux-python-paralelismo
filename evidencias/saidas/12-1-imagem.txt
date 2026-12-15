@@ -1,0 +1,49 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 12 · Tarefas 1 e 2: Dockerfile e imagem'
+Exercício 12 · Tarefas 1 e 2: Dockerfile e imagem
+becker@alienwarePC  ~/DR2_AT
+❯ mkdir -p evidencias/logs_container
+becker@alienwarePC  ~/DR2_AT
+❯ grep -vE '^(#|$)' Dockerfile
+FROM python:3.15-slim-trixie
+LABEL org.opencontainers.image.title="dr2-at-montecarlo" \
+      org.opencontainers.image.description="Aproximação de pi por Monte Carlo, serial e paralela" \
+      org.opencontainers.image.authors="André Luis Becker"
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+ARG UID=1000
+RUN useradd --uid "${UID}" --no-create-home --shell /usr/sbin/nologin aluno \
+ && install -d -o aluno -g aluno /app /app/logs
+WORKDIR /app
+COPY --chown=aluno:aluno src/monte_carlo_pi.py src/experimentos.py ./
+USER aluno
+ENTRYPOINT ["python3", "monte_carlo_pi.py", "--modo", "paralelo"]
+CMD ["--samples", "20000000"]
+becker@alienwarePC  ~/DR2_AT
+❯ docker build --progress plain -t dr2-at-montecarlo:1.0 . 2>&1 | grep -E "^#[0-9]+ (\[|naming|DONE)" | cut -c1-118
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.15-slim-trixie
+#2 DONE 1.8s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda6424
+#5 DONE 0.1s
+#6 [2/4] RUN useradd --uid "1000" --no-create-home --shell /usr/sbin/nologin aluno  && install -d -o aluno -g aluno /a
+#7 [3/4] WORKDIR /app
+#8 [4/4] COPY --chown=aluno:aluno src/monte_carlo_pi.py src/experimentos.py ./
+#9 naming to docker.io/library/dr2-at-montecarlo:1.0 done
+#9 DONE 0.2s
+becker@alienwarePC  ~/DR2_AT  2s
+❯ docker image inspect -f '{{.Config.User}} {{.Config.WorkingDir}} {{.Config.Entrypoint}} {{.Config.Cmd}}' dr2-at-montecarlo
+:1.0
+aluno /app [python3 monte_carlo_pi.py --modo paralelo] [--samples 20000000]
+becker@alienwarePC  ~/DR2_AT
+❯ docker image ls dr2-at-montecarlo:1.0
+                                                                                                        i Info →   U  In Use
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+dr2-at-montecarlo:1.0   ea977286179b        217MB         53.8MB
+becker@alienwarePC  ~/DR2_AT
+❯

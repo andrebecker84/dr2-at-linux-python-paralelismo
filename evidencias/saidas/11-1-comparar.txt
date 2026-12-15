@@ -1,0 +1,49 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 11 · Tarefas 1 e 3: testes e comparação entre a versão serial e a paralela'
+Exercício 11 · Tarefas 1 e 3: testes e comparação entre a versão serial e a paralela
+becker@alienwarePC  ~/DR2_AT
+❯ rm -f evidencias/ex11*; python3 -V; cd src; python3 -m unittest tests.test_monte_carlo_pi; cd ..
+fish: No matches for wildcard 'evidencias/ex11*'. See `help language#wildcards-globbing`.
+rm -f evidencias/ex11*; python3 -V; cd src; python3 -m unittest tests.test_monte_carlo_pi; cd ..
+      ^~~~~~~~~~~~~~~^
+Python 3.15.2
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 1.910s
+
+OK
+becker@alienwarePC  ~/DR2_AT  2s
+❯ python3 src/monte_carlo_pi.py --modo comparar --samples 100_000_000 --workers 10 --n-tasks 100 --log evidencias/ex11_compa
+rar.log --json evidencias/ex11_comparar.json
+Monte Carlo para π | host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 27412 | amostras 100.000.000 | semente 42
+  10 workers (forkserver) | n_tasks 100 | chunk_size 1.000.000 | 20 tarefas asyncio | log evidencias/ex11_comparar.log
+  progresso 100.0% | blocos 100/100 | pi parcial 3.141905
+
+  versão       π estimado        erro   erro/σ   tempo (s)   milhões/s
+  serial       3.14173224   +1.40e-04     0.85      12.773         7.8
+  paralela     3.14190476   +3.12e-04     1.90       2.027        49.3
+
+  speedup 6.30x com 10 workers | eficiência 63% | diferença entre as estimativas 1.73e-04
+  blocos por worker (PID:blocos)  27415:10 27416:10 27417:10 27418:10 27419:10 27420:10 27421:10 27422:10 27423:10 27424:10
+  asyncio: 20 tarefas, 306 ciclos | atraso do laço: mediana 0.72 ms, p99 5.00 ms, máximo 6.29 ms
+becker@alienwarePC  ~/DR2_AT  14s
+❯ python3 src/monte_carlo_pi.py --modo paralelo --workers 4 --n-tasks 20 --chunk-size 500_000 --monitores 30 --log evidencia
+s/ex11_chunk.log
+Monte Carlo para π | host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 27456 | amostras 10.000.000 | semente 42
+  4 workers (forkserver) | n_tasks 20 | chunk_size 500.000 | 30 tarefas asyncio | log evidencias/ex11_chunk.log
+  progresso 100.0% | blocos 20/20 | pi parcial 3.141186
+
+  versão       π estimado        erro   erro/σ   tempo (s)   milhões/s
+  paralela     3.14118640   -4.06e-04     0.78       0.468        21.4
+  blocos por worker (PID:blocos)  27459:5 27460:5 27461:5 27462:5
+  asyncio: 30 tarefas, 57 ciclos | atraso do laço: mediana 1.01 ms, p99 2.22 ms, máximo 2.22 ms
+becker@alienwarePC  ~/DR2_AT  0s
+❯ python3 src/monte_carlo_pi.py --samples 1000 --n-tasks 3 --chunk-size 500 2>&1 | tail -n 1
+monte_carlo_pi.py: error: n_tasks · chunk_size = 1500, mas samples = 1000: informe só dois dos três
+becker@alienwarePC  ~/DR2_AT  0s
+❯ python3 src/monte_carlo_pi.py --monitores 5 2>&1 | tail -n 1
+monte_carlo_pi.py: error: argument --monitores: 5: use no mínimo 20 tarefas assíncronas
+becker@alienwarePC  ~/DR2_AT  0s
+❯

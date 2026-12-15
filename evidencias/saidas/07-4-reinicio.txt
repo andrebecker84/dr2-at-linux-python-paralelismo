@@ -1,0 +1,40 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 7 · Tarefa 3: o systemd reinicia o serviço que morre'
+Exercício 7 · Tarefa 3: o systemd reinicia o serviço que morre
+becker@alienwarePC  ~/DR2_AT
+❯ systemd-run --user --unit=dr2-at-ex07 -p Restart=always -p RestartSec=4 sleep 1d
+Running as unit: dr2-at-ex07.service; invocation ID: b401ce4c83044cfbb730fd5ebd03169b
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl --user show dr2-at-ex07 -p MainPID,ActiveState,SubState,NRestarts
+ActiveState=active
+SubState=running
+MainPID=15735
+NRestarts=0
+becker@alienwarePC  ~/DR2_AT
+❯ kill -KILL (systemctl --user show dr2-at-ex07 -p MainPID --value); sleep 0.2
+becker@alienwarePC  ~/DR2_AT  0s
+❯ systemctl --user show dr2-at-ex07 -p MainPID,ActiveState,SubState,NRestarts
+ActiveState=activating
+SubState=auto-restart
+MainPID=0
+NRestarts=0
+becker@alienwarePC  ~/DR2_AT
+❯ sleep 5
+becker@alienwarePC  ~/DR2_AT  5s
+❯ systemctl --user show dr2-at-ex07 -p MainPID,ActiveState,SubState,NRestarts
+ActiveState=active
+SubState=running
+MainPID=15853
+NRestarts=1
+becker@alienwarePC  ~/DR2_AT
+❯ journalctl --user -u dr2-at-ex07 --since -1min --no-pager -o cat
+Started dr2-at-ex07.service - [systemd-run] /usr/bin/sleep 1d.
+dr2-at-ex07.service: Main process exited, code=killed, status=9/KILL
+dr2-at-ex07.service: Failed with result 'signal'.
+dr2-at-ex07.service: Scheduled restart job, restart counter is at 1.
+Started dr2-at-ex07.service - [systemd-run] /usr/bin/sleep 1d.
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl --user stop dr2-at-ex07; systemctl --user status dr2-at-ex07
+Unit dr2-at-ex07.service could not be found.
+becker@alienwarePC  ~/DR2_AT
+❯

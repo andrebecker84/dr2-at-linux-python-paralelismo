@@ -1,0 +1,42 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 9 · Tarefa 2: um container simples, com limites'
+Exercício 9 · Tarefa 2: um container simples, com limites
+becker@alienwarePC  ~/DR2_AT
+❯ docker run -d --init --name dr2-at-ex09 --cpus 0.5 --memory 64m busybox:1.37 sh -c 'while :; do :; done' | cut -c1-12
+e7db78f1de2c
+becker@alienwarePC  ~/DR2_AT  0s
+❯ docker ps --filter name=dr2-at-ex09 --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}'
+CONTAINER ID   IMAGE          STATUS        NAMES
+e7db78f1de2c   busybox:1.37   Up 1 second   dr2-at-ex09
+becker@alienwarePC  ~/DR2_AT
+❯ docker exec dr2-at-ex09 ps
+PID   USER     TIME  COMMAND
+    1 root      0:00 /sbin/docker-init -- sh -c while :; do :; done
+    7 root      0:01 sh -c while :; do :; done
+    8 root      0:00 ps
+becker@alienwarePC  ~/DR2_AT  0s
+❯ docker exec dr2-at-ex09 sh -c "hostname; uname -r; head -n 1 /etc/passwd; ls /sys/class/net"
+e7db78f1de2c
+6.18.58.1-microsoft-standard-WSL2
+root:x:0:0:root:/root:/bin/sh
+eth0
+lo
+becker@alienwarePC  ~/DR2_AT  0s
+❯ hostname; uname -r
+alienwarePC
+6.18.58.1-microsoft-standard-WSL2
+becker@alienwarePC  ~/DR2_AT
+❯ docker top dr2-at-ex09 -o pid,ppid,user,pcpu,args
+PID                 PPID                USER                %CPU                COMMAND
+18150               18127               root                0.7                 /sbin/docker-init -- sh -c while :; do :; do
+ne
+18164               18150               root                48.4                sh -c while :; do :; done
+becker@alienwarePC  ~/DR2_AT
+❯ ps -eo pid,args | grep -c '[w]hile :; do'
+0
+becker@alienwarePC  ~/DR2_AT
+❯ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.PIDs}}' dr2-at-ex09
+NAME          CPU %     MEM USAGE / LIMIT   PIDS
+dr2-at-ex09   49.94%    1.629MiB / 64MiB    2
+becker@alienwarePC  ~/DR2_AT  1s
+❯

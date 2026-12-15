@@ -1,0 +1,55 @@
+becker@alienwarePC  ~/DR2_AT
+❯ echo 'Exercício 8 · Tarefa 3: o que a instalação mudou'
+Exercício 8 · Tarefa 3: o que a instalação mudou
+becker@alienwarePC  ~/DR2_AT
+❯ grep sysstat /var/log/dpkg.log | tail -n 12
+2026-12-15 20:11:25 status half-installed sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:11:26 status config-files sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:11:27 purge sysstat:amd64 12.7.7-0ubuntu2 <none>
+2026-12-15 20:11:27 status config-files sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:11:28 status not-installed sysstat:amd64 <none>
+2026-12-15 20:12:01 install sysstat:amd64 <none> 12.7.7-0ubuntu2
+2026-12-15 20:12:01 status half-installed sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:12:01 status unpacked sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:12:01 configure sysstat:amd64 12.7.7-0ubuntu2 <none>
+2026-12-15 20:12:01 status unpacked sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:12:01 status half-configured sysstat:amd64 12.7.7-0ubuntu2
+2026-12-15 20:12:02 status installed sysstat:amd64 12.7.7-0ubuntu2
+becker@alienwarePC  ~/DR2_AT
+❯ tail -n 5 /var/log/apt/history.log
+
+Start-Date: 2026-12-15  20:12:01
+Commandline: apt-get install -y sysstat
+Install: sysstat:amd64 (12.7.7-0ubuntu2)
+End-Date: 2026-12-15  20:12:04
+becker@alienwarePC  ~/DR2_AT
+❯ dpkg -s sysstat | grep -E "^(Status|Version)"
+Status: install ok installed
+Version: 12.7.7-0ubuntu2
+becker@alienwarePC  ~/DR2_AT
+❯ dpkg -S /usr/bin/pidstat /usr/bin/iostat
+sysstat: /usr/bin/pidstat
+sysstat: /usr/bin/iostat
+becker@alienwarePC  ~/DR2_AT
+❯ dpkg -L sysstat | grep -E 'bin/|systemd/system/[^/]*$'
+/usr/bin/cifsiostat
+/usr/bin/iostat
+/usr/bin/mpstat
+/usr/bin/pidstat
+/usr/bin/sadf
+/usr/bin/sar.sysstat
+/usr/bin/tapestat
+/usr/lib/systemd/system/sysstat-collect.service
+/usr/lib/systemd/system/sysstat-collect.timer
+/usr/lib/systemd/system/sysstat-rotate.service
+/usr/lib/systemd/system/sysstat-rotate.timer
+/usr/lib/systemd/system/sysstat-summary.service
+/usr/lib/systemd/system/sysstat-summary.timer
+/usr/lib/systemd/system/sysstat.service
+becker@alienwarePC  ~/DR2_AT
+❯ systemctl is-enabled sysstat sysstat-collect.timer; dpkg -V sysstat; echo "dpkg -V: $status"
+enabled
+enabled
+dpkg -V: 0
+becker@alienwarePC  ~/DR2_AT
+❯

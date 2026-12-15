@@ -1,0 +1,6 @@
+    332 wsl-pro-service
+    201 kernel
+     70 systemd
+     44 (ubuntu-insights)
+     13 unattended-upgrade-shutdown
+     11 ubuntu-insights

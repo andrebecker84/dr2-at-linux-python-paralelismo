@@ -1,0 +1,40 @@
+{
+  "ambiente": "host alienwarePC | Python 3.15.2 (Clang) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs",
+  "resultados": [
+    {
+      "versao": "serial",
+      "pi": 3.14173224,
+      "hits": 78543306,
+      "samples": 100000000,
+      "tempo": 12.773229012000229
+    },
+    {
+      "versao": "paralela",
+      "pi": 3.14190476,
+      "hits": 78547619,
+      "samples": 100000000,
+      "tempo": 2.026674457999434,
+      "cpu_principal": 0.08791549900000106,
+      "n_workers": 10,
+      "blocos_por_worker": {
+        "27415": 10,
+        "27419": 10,
+        "27416": 10,
+        "27417": 10,
+        "27421": 10,
+        "27420": 10,
+        "27424": 10,
+        "27418": 10,
+        "27423": 10,
+        "27422": 10
+      },
+      "monitores": {
+        "tarefas": 20,
+        "ciclos": 306,
+        "atraso_mediano_ms": 0.7241499996962358,
+        "atraso_p99_ms": 5.001265000100827,
+        "atraso_max_ms": 6.285033000167458
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+becker@alienwarePC  ~/DR2_AT
+❯ docker run -it --init --name dr2-at-ex12 -v "$PWD/evidencias/logs_container:/app/logs" dr2-at-montecarlo:1.0 --workers 8 -
+-n-tasks 1400 --chunk-size 3_000_000
+Monte Carlo para π | container be9de6346ea2 | Python 3.15.3 (GCC) | kernel 6.18.58.1-microsoft-standard-WSL2 | 10 CPUs
+  processo principal PID 7 | amostras 4.200.000.000 | semente 42
+  8 workers (forkserver) | n_tasks 1.400 | chunk_size 3.000.000 | 20 tarefas asyncio | log logs/monte_carlo.log
+  progresso  18.6% | blocos 261/1400 | pi parcial 3.141543
+
+-------- painel seguinte --------
+
+/ # for i in $(pgrep 'mc-|python3'); do set -- $(grep NSpid /proc/$i/status); [ $# = 4 ] && echo "$(cat /proc/$i/comm): host
+ $2, dockerd $3, container $4, CPU $(cut -d' ' -f39 /proc/$i/stat)"; done
+uvicorn: host 964, dockerd 919, container 10, CPU 0
+python3.14: host 1013, dockerd 968, container 35, CPU 8
+mc-principal: host 24277, dockerd 24093, container 7, CPU 0
+python3: host 24278, dockerd 24094, container 8, CPU 1
+python3: host 24279, dockerd 24095, container 9, CPU 7
+mc-worker: host 24280, dockerd 24096, container 10, CPU 4
+mc-worker: host 24281, dockerd 24097, container 11, CPU 1
+mc-worker: host 24282, dockerd 24098, container 12, CPU 9
+mc-worker: host 24283, dockerd 24099, container 13, CPU 7
+mc-worker: host 24284, dockerd 24100, container 14, CPU 8
+mc-worker: host 24285, dockerd 24101, container 15, CPU 2
+mc-worker: host 24286, dockerd 24102, container 16, CPU 5
+mc-worker: host 24287, dockerd 24103, container 17, CPU 3
+/ # P=$(pgrep -o mc-principal); CG=/sys/fs/cgroup$(cut -d: -f3 /proc/$P/cgroup)
+/ # top -b -n 1 | grep -E 'COMMAND|monte_carlo|spawn' | cut -c1-110
+  PID  PPID USER     STAT   VSZ %VSZ CPU %CPU COMMAND
+24280 24279 1000     R    39252   0%   4  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24283 24279 1000     R    39252   0%   7  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24282 24279 1000     R    39252   0%   9  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24286 24279 1000     R    39252   0%   5  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24281 24279 1000     R    39252   0%   1  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24284 24279 1000     R    39252   0%   8  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24287 24279 1000     R    39252   0%   3  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24285 24279 1000     R    39252   0%   2  10% {mc-worker} /usr/local/bin/python3 -B -c import sys; from multip
+24277 24263 1000     S     256m   2%   0   0% {mc-principal} python3 monte_carlo_pi.py --modo paralelo --worke
+24279 24277 1000     S    37648   0%   7   0% /usr/local/bin/python3 -B -c import sys; from multiprocessing.fo
+24416 24372 root     S     1636   0%   7   0% grep -E COMMAND|monte_carlo|spawn
+24263 24239 1000     S     1016   0%   0   0% /sbin/docker-init -- python3 monte_carlo_pi.py --modo paralelo -
+/ # cat $CG/cpu.max $CG/memory.max $CG/pids.current; grep -E "^(usage|user|system)_usec" $CG/cpu.stat
+max 100000
+max
+15
+usage_usec 151279012
+user_usec 150963014
+system_usec 315997
+/ # echo "$(($(cat $CG/memory.current) / 1048576)) MiB em uso, dos quais $(($(grep ^anon\  $CG/memory.stat | cut -d\  -f2) /
+ 1048576)) MiB anônimos"
+132 MiB em uso, dos quais 128 MiB anônimos
+/ #
