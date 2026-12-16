@@ -42,15 +42,12 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/secao-visao-geral-light.svg"><img src="docs/assets/secao-visao-geral.svg" width="100%" alt="01 Visão geral"></picture>
 
-Assessment da disciplina, com 12 exercícios que vão da linha de comando ao kernel e terminam num
-programa paralelo em Python, executado no host e num container. Cada exercício tem teoria, comandos
-executados e análise: o que a tela mostra, por que o sistema se comporta assim e até onde a medição vale.
+São 12 exercícios, da linha de comando ao kernel, que terminam num programa paralelo em Python executado no host e num
+container. Cada um tem teoria, comandos executados e análise.
 
 <img src="docs/assets/competencias.svg" width="100%" alt="As quatro competências: linha de comando (Ex. 1 a 4 e 10), hardware e serviços (Ex. 5 a 8), containers (Ex. 9 e 12) e Python paralelo (Ex. 11 e 12)">
 
-As telas são da execução real no meu terminal, o **WezTerm** com o Ubuntu do WSL2 e o shell fish,
-capturadas direto da janela. Quando a tarefa pede monitoramento em paralelo, a janela está dividida:
-um painel executa e o outro observa no mesmo instante.
+As telas são da execução real no meu terminal (WezTerm, Ubuntu do WSL2 e fish), sem recorte nem edição.
 
 > **Bloco:** Ciência da Computação  
 > **Disciplina:** Sistemas Operacionais com Linux e Python  
@@ -62,13 +59,10 @@ um painel executa e o outro observa no mesmo instante.
 
 > [!IMPORTANT]
 > **Decisões declaradas**
-> - **Vídeo de defesa:** dispensado pelo professor neste Assessment. O que ele demonstraria está por
->   escrito no [relatório](docs/RELATORIO_AT.md#video), com a figura de cada item.
-> - O ambiente é o WSL2: um kernel Linux real numa VM. Os discos são virtuais, não há teclado dentro
->   da VM e o Docker Desktop roda em outra distribuição. Cada consequência aparece com evidência.
-> - Nenhum disco real é alterado: o Exercício 6 particiona um disco em arquivo, criado e apagado ali mesmo.
-> - Os tempos são medianas de 5 rodadas. A mesma conta em série chegou a levar quase o dobro do tempo
->   entre sessões, então só comparo números da mesma tabela.
+> - **Vídeo de defesa:** dispensado pelo professor. O que ele demonstraria está no [relatório](docs/RELATORIO_AT.md#video).
+> - **Ambiente:** WSL2, um kernel Linux real numa VM, com discos virtuais e o Docker em outra distribuição.
+> - **Segurança:** nenhum disco real é alterado; o Exercício 6 particiona um disco em arquivo.
+> - **Tempos:** medianas de 5 rodadas, comparadas só dentro da mesma tabela.
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
@@ -108,11 +102,8 @@ um painel executa e o outro observa no mesmo instante.
 <a href="docs/RELATORIO_AT.md#exercicio-12"><img src="docs/assets/ex12.svg" width="49%" alt="Exercício 12 · Monte Carlo no Docker: o mesmo programa em container, com os workers vistos pelo host"></a>
 </p>
 
-<sub>Cada cartão abre o exercício no relatório.</sub>
-
-O [relatório](docs/RELATORIO_AT.md) reúne a teoria, as 41 telas, os diagramas e a análise de cada exercício, e é a
-base do PDF de entrega e da [página online](https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/). O texto completo do [enunciado](docs/context/enunciado-DR2-AT.md) e da
-[rubrica](docs/context/rubrica-DR2-AT.md) está em `docs/context/`.
+<sub>Cada cartão abre o exercício no relatório. O [enunciado](docs/context/enunciado-DR2-AT.md) e a
+[rubrica](docs/context/rubrica-DR2-AT.md) estão na íntegra em `docs/context/`.</sub>
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
@@ -142,13 +133,23 @@ base do PDF de entrega e da [página online](https://andrebecker84.github.io/dr2
 </p>
 
 <p align="center">
+<img src="evidencias/graficos/ex11_coexistencia.png" alt="Gráfico: tempo e atraso do laço asyncio com cálculo, log e tarefas juntos, e o contraexemplo com o cálculo dentro do laço" width="100%">
+<br/>
+<sub><b>Ex. 11</b> · cálculo, log e asyncio convivem quase sem custo; o laço só trava se o cálculo rodar dentro dele.</sub>
+</p>
+
+<p align="center">
+<img src="evidencias/graficos/ex12_memoria.png" alt="Gráfico: a soma do RSS dos processos, 281 MiB, e a memória do cgroup, 132 MiB" width="49%">
+<img src="evidencias/graficos/ex12_limites.png" alt="Gráfico: speedup e atraso do laço com limite de CPU por cota e por conjunto" width="49%">
+<br/>
+<sub><b>Ex. 12</b> · a memória do container por duas medidas e o efeito de cada forma de limitar a CPU.</sub>
+</p>
+
+<p align="center">
 <img src="evidencias/graficos/ex04_pesos.png" alt="Gráfico: CPU medida e prevista para quatro processos com pesos diferentes" width="100%">
 <br/>
 <sub><b>Ex. 4</b> · o kernel divide a CPU na proporção dos pesos do <code>nice</code>.</sub>
 </p>
-
-O gráfico do topo desta página compara o host e o container. Os dados de todos estão em
-[`evidencias/`](evidencias), nos JSON, nos logs e no texto das telas.
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
@@ -277,30 +278,14 @@ python3 -m unittest tests.test_monte_carlo_pi
 
 <picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/secao-atendimento-light.svg"><img src="docs/assets/secao-atendimento.svg" width="100%" alt="08 Atendimento à rubrica"></picture>
 
-| Competência | Critério | Onde está |
-|---|---|---|
-| 1. Linha de comando | data, uptime, memória e disco | Ex. 1 |
-| 1. Linha de comando | processos com PID, usuário, CPU e memória | Ex. 1, 4 e 11 |
-| 1. Linha de comando | navegar até configuração, logs e binários | Ex. 2 |
-| 1. Linha de comando | manipular arquivos preservando a integridade | Ex. 2, 3 e 6 |
-| 1. Linha de comando | camadas entre usuário, kernel e hardware | Ex. 4 |
-| 2. Hardware e dispositivos | investigar dispositivos pelo sysfs | Ex. 5 |
-| 2. Hardware e dispositivos | armazenamento, partições e sistemas de arquivos | Ex. 6 |
-| 2. Hardware e dispositivos | correlacionar dispositivos e processos | Ex. 5 e 6 |
-| 2. Hardware e dispositivos | gerenciador de pacotes | Ex. 8 |
-| 2. Hardware e dispositivos | estado de serviços do systemd | Ex. 7 |
-| 3. Pacotes e containers | isolamento lógico e execução de processos | Ex. 9 |
-| 3. Pacotes e containers | containers correlacionados com o host | Ex. 9 e 12 |
-| 3. Pacotes e containers | solução serial e solução paralela | Ex. 11 |
-| 3. Pacotes e containers | `multiprocessing.Pool` com chunking | Ex. 11 |
-| 3. Pacotes e containers | programa paralelo parametrizado na linha de comando | Ex. 11 e 12 |
-| 4. Python com paralelismo | paralelismo, E/S contínua e asyncio juntos | Ex. 11 |
-| 4. Python com paralelismo | código, logs e evidências organizados | `src/`, `evidencias/` e Ex. 11 |
-| 4. Python com paralelismo | documentação técnica de verificação rápida | [relatório](docs/RELATORIO_AT.md) |
-| 4. Python com paralelismo | telas como evidência, sem substituir a análise | a resposta de cada exercício |
-| 4. Python com paralelismo | apresentação em vídeo | dispensada pelo professor |
+| Competência da rubrica | Onde é atendida |
+|---|---|
+| 1. Linha de comando | Ex. 1 a 4, 6 e 11 |
+| 2. Hardware e dispositivos | Ex. 5 a 8 |
+| 3. Pacotes e containers | Ex. 9, 11 e 12 |
+| 4. Python com paralelismo | Ex. 11 e 12; o vídeo foi dispensado pelo professor |
 
-A tabela com a figura de cada evidência está no [relatório](docs/RELATORIO_AT.md#rubrica).
+Os 20 critérios, cada um com a figura que o comprova, estão na [tabela do relatório](docs/RELATORIO_AT.md#rubrica).
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
@@ -341,10 +326,8 @@ linux_at/
 
 <picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/secao-estado-light.svg"><img src="docs/assets/secao-estado.svg" width="100%" alt="10 Estado do projeto"></picture>
 
-Os 12 exercícios estão executados e documentados, e os 14 testes passam. O documento de entrega
-(`andre_becker_DR2_AT.pdf`) vai pela plataforma do Infnet e não é versionado aqui.
-
-**Vídeo de defesa:** dispensado pelo professor Leonardo Silva da Gloria; não há link a apresentar.
+Os 12 exercícios estão documentados e os 14 testes passam. O PDF de entrega vai pela plataforma do Infnet e não é versionado
+aqui. O professor Leonardo Silva da Gloria dispensou o vídeo de defesa.
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
