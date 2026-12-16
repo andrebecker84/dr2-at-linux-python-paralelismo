@@ -7,6 +7,8 @@
 <a href="context/enunciado-DR2-AT.md"><img src="assets/link-enunciado.svg" width="49%" alt="Enunciado na íntegra"></a>
 <a href="context/rubrica-DR2-AT.md"><img src="assets/link-rubrica.svg" width="49%" alt="Rubrica: critérios e onde são atendidos"></a>
 <a href="../src/monte_carlo_pi.py"><img src="assets/link-programa.svg" width="49%" alt="Programa: src/monte_carlo_pi.py"></a>
+<a href="../evidencias"><img src="assets/link-evidencias.svg" width="49%" alt="Evidências: telas, textos, logs e medições"></a>
+<a href="https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/"><img src="assets/link-pagina.svg" width="49%" alt="Página online: este relatório com as telas"></a>
 <a href="../README.md"><img src="assets/link-readme.svg" width="49%" alt="README: visão geral do projeto"></a>
 </p>
 <!-- /so-github -->
@@ -20,6 +22,7 @@
 | **Aluno** | André Luis Becker |
 | **Sala** | GRLENGR2C2-N2-L1 |
 | **Repositório** | [andrebecker84/dr2-at-linux-python-paralelismo](https://github.com/andrebecker84/dr2-at-linux-python-paralelismo) |
+| **Página** | [andrebecker84.github.io/dr2-at-linux-python-paralelismo](https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/) |
 
 <!--
 Base do documento de entrega em PDF. Os blocos "codigo" reproduzem trechos de src/; o que fica entre
@@ -53,7 +56,8 @@ comandos executados e a minha resposta. As telas foram capturadas direto da jane
 o shell fish), sem recorte nem edição. Nos exercícios que pedem monitoramento em paralelo, a janela está dividida: um painel
 executa e o outro observa no mesmo instante. A Figura N.k é a k-ésima tela do Exercício N.
 Quando a saída é mais longa que a janela, o começo rola para fora da imagem; o texto completo de cada tela está em
-`evidencias/saidas/`, no repositório.
+`evidencias/saidas/`, no repositório. Os diagramas e os gráficos são meus e usam só números dessas telas, dos logs e dos arquivos de
+medição.
 
 | Ex. | Tema | Resultado principal |
 |---|---|---|
@@ -70,9 +74,11 @@ Quando a saída é mais longa que a janela, o começo rola para fora da imagem; 
 | 11 | Monte Carlo paralelo | 12,773 s em série e 2,027 s com 10 workers: 6,30 vezes mais rápido |
 | 12 | Monte Carlo em container | mesmas estimativas do host; 4,92 vezes mais rápido com 10 workers; o isolamento em si quase não custa tempo |
 
-O código, as telas e os arquivos de evidência estão no repositório público:
+O código, as telas e os arquivos de evidência estão no repositório público, e este relatório também pode ser lido como página:
 
 https://github.com/andrebecker84/dr2-at-linux-python-paralelismo
+
+https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/
 
 Decisões que valem para o trabalho todo:
 
@@ -91,16 +97,16 @@ Decisões que valem para o trabalho todo:
 | 1. Linha de comando | processos com PID, usuário, CPU e memória | Ex. 1 (1.2 e 1.3), Ex. 4 (4.2), Ex. 11 (11.2) |
 | 1. Linha de comando | navegar até configuração, logs e binários | Ex. 2 (2.1 e 2.2) |
 | 1. Linha de comando | manipular arquivos preservando a integridade | Ex. 2 (`sha256sum`), Ex. 3, Ex. 6 (disco em arquivo) |
-| 1. Linha de comando | camadas entre usuário, kernel e hardware | Ex. 4 (texto e 4.1) |
-| 2. Hardware e dispositivos | investigar dispositivos pelo sysfs | Ex. 5 (5.1 e 5.2) |
-| 2. Hardware e dispositivos | armazenamento, partições e sistemas de arquivos | Ex. 6 (6.1 e 6.2) |
+| 1. Linha de comando | camadas entre usuário, kernel e hardware | Ex. 4 (Diagrama 2, texto e 4.1) |
+| 2. Hardware e dispositivos | investigar dispositivos pelo sysfs | Ex. 5 (5.1, 5.2 e Diagrama 3) |
+| 2. Hardware e dispositivos | armazenamento, partições e sistemas de arquivos | Ex. 6 (6.1, 6.2 e Diagrama 4) |
 | 2. Hardware e dispositivos | correlacionar dispositivos e processos | Ex. 5 (5.3), Ex. 6 (6.3) |
-| 2. Hardware e dispositivos | gerenciador de pacotes | Ex. 8 (8.1 a 8.3) |
+| 2. Hardware e dispositivos | gerenciador de pacotes | Ex. 8 (8.1 a 8.3 e Gráfico 2) |
 | 2. Hardware e dispositivos | estado de serviços do systemd | Ex. 7 (7.1 a 7.4) |
-| 3. Pacotes e containers | isolamento lógico e execução de processos | Ex. 9 (texto e 9.2) |
-| 3. Pacotes e containers | containers correlacionados com o host | Ex. 9 (9.2 e 9.3), Ex. 12 (12.2 e 12.3) |
-| 3. Pacotes e containers | solução serial e solução paralela | Ex. 11 (código e 11.1) |
-| 3. Pacotes e containers | `multiprocessing.Pool` com chunking | Ex. 11 (código e 11.4) |
+| 3. Pacotes e containers | isolamento lógico e execução de processos | Ex. 9 (texto, 9.2 e Diagrama 5) |
+| 3. Pacotes e containers | containers correlacionados com o host | Ex. 9 (9.2 e 9.3), Ex. 12 (12.2, 12.3 e Diagrama 8) |
+| 3. Pacotes e containers | solução serial e solução paralela | Ex. 11 (código, 11.1 e Diagrama 7) |
+| 3. Pacotes e containers | `multiprocessing.Pool` com chunking | Ex. 11 (código, 11.4 e Gráficos 3 e 4) |
 | 3. Pacotes e containers | programa paralelo parametrizado na linha de comando | Ex. 11 (11.1), Ex. 12 (12.4 a 12.6) |
 | 4. Python com paralelismo | paralelismo, E/S contínua e asyncio juntos | Ex. 11 (11.2 a 11.4) |
 | 4. Python com paralelismo | código, logs e evidências organizados | `src/`, `evidencias/` e Ex. 11 (11.3) |
@@ -237,7 +243,7 @@ encadeamento, agora com `zcat` e `awk`, para ler logs comprimidos do `dpkg`.
 `pipe:[83037]`. O `--line-buffered` e o `sed -u` são necessários: sem eles, cada programa seguraria a saída até encher um
 bloco, e o arquivo ficaria vazio por muito tempo.
 
-**Controle.** A sequência foi:
+**Controle.** A sequência, resumida no Diagrama 1, foi:
 
 1. `kill -STOP -- -$grupo`: os três passam a `T`, parados em `do_signal_stop`.
 2. Com o grupo parado, gerei a "falha simulada 2". O arquivo continuou com 1 linha.
@@ -245,21 +251,15 @@ bloco, e o arquivo ficaria vazio por muito tempo.
 4. `fg` trouxe o job para o primeiro plano, `Ctrl+Z` o parou e `bg` o devolveu ao segundo plano.
 5. `kill -TERM -- -$grupo` encerrou os três, e o `pgrep -g` confirmou que o grupo ficou vazio.
 
+![Diagrama 1. Os três processos do pipeline, ligados por pipes, e o efeito de cada sinal no grupo](assets/diagramas/ex03_grupo.svg)
+
 <a id="exercicio-4"></a>
 
 ## Exercício 4: Kernel, abstrações e visualização de processos
 
 ### Teoria: camadas entre usuário, kernel e hardware
 
-```
- espaço de usuário    aplicações: bash, python3, ps
- (ring 3)             bibliotecas: libc, ld-linux (carrega as bibliotecas) e vDSO
- ------------------   chamadas de sistema: read, write, clone, execve, ioctl
- espaço de kernel     escalonador | memória virtual | sistema de arquivos virtual (VFS) | rede | sinais
- (ring 0)             drivers: hv_storvsc (disco), hv_netvsc (rede), uinput
- ------------------   interrupções, DMA, registradores
- hardware             CPU, memória, disco (aqui, virtualizados pelo Hyper-V)
-```
+![Diagrama 2. As camadas entre o usuário, o kernel e o hardware, e o que atravessa cada fronteira](assets/diagramas/ex04_camadas.svg)
 
 A separação é imposta pela própria CPU. O código do usuário roda no nível de privilégio 3: não executa
 instruções privilegiadas nem acessa a memória de outro processo. Para abrir um arquivo ou criar um processo, ele faz uma
@@ -303,6 +303,8 @@ prioridade que aparece como 19 no `ps` e 20 no `top` é a mesma, em escalas dife
 | `nice 5` | 335 | 22,8% | 22,7% | 1.735 |
 | `nice 10` | 110 | 7,5% | 7,4% | 570 |
 | `SCHED_IDLE` | 3 | 0,2% | 0,1% | 16 |
+
+![Gráfico 1. CPU medida e CPU prevista pelo peso de cada processo](../evidencias/graficos/ex04_pesos.png)
 
 A previsão é o peso dividido pela soma dos pesos (1.472), e o medido bate com ela. O kernel guarda o
 peso multiplicado por 1.024: no `/proc/PID/sched`, 1.048.576 é 1024 × 1024. Os quatro aparecem em estado `R`,
@@ -348,6 +350,8 @@ apresenta como teclado ([ex05_teclado_virtual.py](../src/ex05_teclado_virtual.py
 imediato: dois eventos `KERNEL` e, 1 e 33 ms depois, os dois `UDEV` correspondentes. O sysfs passou a
 ter `input3`, com nome, barramento `0006` (virtual) e o mapa de teclas `fffff fffffffffffffffe`, em
 que cada bit é uma tecla: são os códigos 1 a 83 que o programa declarou.
+
+![Diagrama 3. Do programa ao systemd-logind: o que acontece quando o teclado virtual aparece](assets/diagramas/ex05_teclado.svg)
 
 **Processos associados à leitura.**
 
@@ -419,6 +423,8 @@ de inodes. O arquivo de 256 MiB ocupa só 17 MiB, porque é esparso.
 - O `ps` o mostra em `D`, parado em `jbd2_log_wait_commit`: espera o journal do ext4 confirmar a gravação. O estado `D` não é interrompível, e é ele que eleva a carga de um servidor com disco lento.
 - O `/proc/PID/io` registra 2,4 MB pedidos e 4,8 MB enviados ao dispositivo: além do dado, cada gravação atualiza metadados.
 - Em quatro segundos, o `loop2` recebeu 10 MiB e o `sdf`, 22 MiB. Todo byte do disco em arquivo termina no disco real, que ainda soma o próprio journal.
+
+![Diagrama 4. As partições do disco em arquivo e o caminho de cada gravação até o disco real](assets/diagramas/ex06_disco.svg)
 
 A 324 kB/s, o custo fica claro: com `dsync`, cada bloco de 4 KiB espera a confirmação do anterior. O `umount` foi
 recusado com *target is busy* enquanto o `dd` escrevia. Depois de encerrá-lo, desmontei, soltei o
@@ -512,6 +518,8 @@ observador que fotografa a tabela de processos em sequência
 | 4.266 ms | `deb-systemd-helper`, `systemctl preset` | root | habilita os timers |
 | 4.938 ms | `man-db.postinst`, `mandb` | root, `man` | atualiza o índice de manuais (*trigger*) |
 
+![Gráfico 2. Instante em que cada processo da instalação foi visto pela primeira vez](../evidencias/graficos/ex08_instalacao.png)
+
 Dois detalhes mostram cuidado com segurança: o download roda como `_apt`, um usuário sem privilégios,
 porque é ele quem fala com a rede; e o `mandb` larga o root e roda como `man`.
 
@@ -565,6 +573,8 @@ NSpid:  18259   18164   7
 É um processo só, com três PIDs: 18259 no host, 18164 para o dockerd (o número que o `docker top`
 mostra) e 7 dentro do container.
 
+![Diagrama 5. O mesmo processo visto de três lugares, e os limites que fazem dele um container](assets/diagramas/ex09_pids.svg)
+
 **Isolamento comparado.** Seis dos sete namespaces são diferentes dos do host. O sétimo, `user`, é o
 mesmo: root dentro do container é root no host, contido apenas pelas capacidades reduzidas. Por isso
 a imagem do Ex. 12 roda com um usuário comum.
@@ -616,6 +626,8 @@ A tarefa longa é um script que conta um passo por segundo, mantém um arquivo d
 | `TERM` (15) | apagou a trava e saiu | código 143 (128 + 15); a trava sumiu |
 | `KILL` (9) | o kernel o encerrou sem avisar | código 137 (128 + 9); **a trava ficou** |
 
+![Diagrama 6. Linha do tempo da execução: os passos do programa e o instante de cada sinal](assets/diagramas/ex10_sinais.svg)
+
 O `/proc/PID/status` já dizia o que esperar. `SigCgt: 14203` é um mapa de bits com os sinais tratados: 1 (HUP), 2 (INT), 10
 (USR1), 15 (TERM) e 17 (CHLD). O 9 e o 19 nunca aparecem ali.
 
@@ -644,15 +656,7 @@ coordenação: cada tarefa é serializada, viaja por um pipe e volta.
 O programa é um arquivo só, [monte_carlo_pi.py](../src/monte_carlo_pi.py), e usa apenas a biblioteca
 padrão. As três atividades que o enunciado pede ficam separadas:
 
-```
- mc-principal (PID do programa)                        workers do Pool (um processo por CPU)
- ├── laço asyncio                                      ┌── mc-worker: bloco 1, 9, 17...  ─┐
- │   ├── 20+ tarefas de monitoramento                  ├── mc-worker: bloco 2, 10, ...    │
- │   └── registro do progresso a cada 0,25 s ──┐       └── ...                            │
- ├── thread que envia as tarefas  ─────────────│──────────────► pipe ─► executar_bloco() ─┤
- └── thread que recebe os resultados ◄─────────│─────────────── pipe ◄── hits ────────────┤
-                                               └──► arquivo de log (O_APPEND) ◄───────────┘
-```
+![Diagrama 7. Arquitetura do programa: quem calcula, quem coordena e quem registra](assets/diagramas/ex11_programa.svg)
 
 O processo principal não calcula nada, só coordena; é isso que deixa o laço de eventos livre. O
 núcleo é a mesma função nas duas versões, o que torna a comparação justa:
@@ -810,6 +814,13 @@ CPU diferente (coluna PSR).
 diferença de natureza aparece nas trocas de contexto: o principal faz 153 voluntárias por segundo,
 porque vive esperando eventos, e os workers, nenhuma, porque nunca cedem a CPU.
 
+O log permite reconstruir a rodada da Figura 11.1, com 10 workers. No Gráfico 3, cada faixa azul é um bloco no worker que o
+calculou: os dez trabalham ao mesmo tempo, quase sem intervalo entre um bloco e outro, e cada um concluiu 10 blocos. Os losangos são as linhas de
+progresso do principal, que saem a cada 0,25 s durante todo o cálculo. O espaço vazio no começo, de 0,12 a 0,15 s, é
+o custo de criar o Pool.
+
+![Gráfico 3. Os 100 blocos distribuídos pelos 10 workers e o registro simultâneo do progresso](../evidencias/graficos/ex11_trabalho.png)
+
 **Ganho com mais workers.** Mediana de 5 rodadas, com 40 milhões de amostras:
 
 | Workers | Tempo (s) | Speedup | Eficiência |
@@ -838,7 +849,7 @@ unidades de execução, e o processador reduz a frequência com mais núcleos at
 | 10.000 | 2.000 | 0,427 | 0,438 |
 | 100.000 | 200 | 9,330 | 11,874 |
 
-![Gráfico 1. Tempo total e CPU do processo principal conforme o número de blocos](../evidencias/graficos/ex11_blocos.png)
+![Gráfico 4. Tempo total e CPU do processo principal conforme o número de blocos](../evidencias/graficos/ex11_blocos.png)
 
 Cada bloco tem um custo fixo de coordenação: serializar, atravessar dois pipes e acordar processos. O chunking
 dilui esse custo em muitas iterações. Os extremos mostram os dois lados:
@@ -871,6 +882,10 @@ até ele terminar, e as 20 tarefas, que deveriam acordar em até 240 ms, atrasam
 
 **O log.** A execução longa gerou 974 linhas escritas por nove processos: 166 do principal e cerca de
 100 de cada worker. O último `grep` da Figura 11.3 conta as linhas fora do formato: zero.
+O mesmo arquivo mostra a estimativa se formando: as 162 leituras de π parcial ficaram dentro da faixa de dois desvios padrão, que
+se estreita com a raiz do número de amostras.
+
+![Gráfico 5. π parcial ao longo dos 2,4 bilhões de amostras da execução longa](../evidencias/graficos/ex11_convergencia.png)
 
 **Limite da medição.** O tempo em série mudou entre sessões: 100 milhões de amostras em 12,8 s na Figura 11.1
 (7,8 milhões por segundo) e, minutos depois, 40 milhões em 2,96 s na Figura 11.4 (13,5 milhões por
@@ -895,6 +910,8 @@ A imagem é o pacote: sistema de arquivos em camadas, programa e configuração.
 numa camada própria e some com o `docker rm`; para sobreviver, o dado precisa de um volume.
 
 ### Arquitetura da containerização
+
+![Diagrama 8. A execução em container: parâmetros, imagem, processos com os PIDs de dentro e volume do log](assets/diagramas/ex12_container.svg)
 
 O [Dockerfile](../Dockerfile), sem os comentários e os rótulos:
 
@@ -955,6 +972,13 @@ Como no Ex. 9, o `pgrep` do Ubuntu não encontra nenhum deles, porque o Docker D
 mesma VM. Lá, a linha `NSpid` traz os três números de cada processo: um worker é o 24280 no host,
 o 24096 para o dockerd e o 10 dentro do container. A última coluna mostra cada worker numa CPU diferente.
 
+**A memória.** Duas medidas, com valores diferentes e as duas corretas. No `docker top`, cada worker tem 25 MiB residentes (25.560 KB), o principal tem 33
+MiB, e a soma dos 12 processos dá 281 MiB. O `docker stats` e o cgroup cobram 132 MiB do container inteiro, dos quais 128 MiB
+são memória anônima. A diferença são as páginas compartilhadas: os workers nascem de um `fork` do `forkserver` e só copiam a página que alteram
+(*copy-on-write*). O RSS conta essas páginas uma vez em cada processo; o cgroup, uma vez só. O total também
+não cresceu entre as duas leituras, com 11% e 19% do cálculo, porque cada worker guarda apenas a contagem de hits, e não os
+pontos. No host, os mesmos workers ocupam 21 MiB cada (Figura 11.2).
+
 **Persistência.** Removi o container e o log continuou no host, com a linha final da execução. O dono é
 `becker`, porque o UID de dentro e o de fora é o mesmo.
 
@@ -981,7 +1005,7 @@ medidos um logo após o outro:
 | 8 | 0,613 | 4,68 | 1,114 | 4,42 | 0,626 | 4,84 |
 | 10 | 0,570 | 5,04 | 1,002 | 4,92 | 0,591 | 5,12 |
 
-![Gráfico 2. Tempo e speedup por número de workers, no host e no container](../evidencias/graficos/ex12_escala.png)
+![Gráfico 6. Tempo e speedup por número de workers, no host e no container](../evidencias/graficos/ex12_escala.png)
 
 O container levou 1,7 vez mais tempo, e a conclusão fácil seria que o Docker custa 70%. O terceiro ensaio mostra que não:
 montei no container o interpretador do host, somente leitura, e os tempos voltaram ao patamar do host, com diferença

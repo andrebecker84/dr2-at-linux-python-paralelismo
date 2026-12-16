@@ -3,14 +3,16 @@
 </p>
 
 <p align="center">
-<img src="docs/assets/entrega.svg" width="100%" alt="Entregue: Assessment de Sistemas Operacionais com Linux e Python · 12 exercícios · 41 telas do terminal · 14 testes · vídeo dispensado pelo professor">
+<a href="https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/"><img src="docs/assets/entrega.svg" width="100%" alt="Entregue: Assessment de Sistemas Operacionais com Linux e Python · 12 exercícios · 41 telas do terminal · 14 testes · página online · vídeo dispensado pelo professor"></a>
 </p>
 
 <p align="center">
+<a href="https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/"><img src="docs/assets/link-pagina.svg" width="49%" alt="Página online: o relatório completo, com as telas"></a>
 <a href="docs/RELATORIO_AT.md"><img src="docs/assets/link-relatorio.svg" width="49%" alt="Relatório: 12 exercícios e 41 telas"></a>
 <a href="src/monte_carlo_pi.py"><img src="docs/assets/link-programa.svg" width="49%" alt="Programa: src/monte_carlo_pi.py"></a>
 <a href="Dockerfile"><img src="docs/assets/link-container.svg" width="49%" alt="Dockerfile: Monte Carlo em container"></a>
 <a href="evidencias"><img src="docs/assets/link-evidencias.svg" width="49%" alt="Evidências: telas, textos, logs e medições"></a>
+<a href="docs/context/rubrica-DR2-AT.md"><img src="docs/assets/link-rubrica.svg" width="49%" alt="Rubrica: critérios e onde são atendidos"></a>
 </p>
 
 <p align="center">
@@ -108,8 +110,8 @@ um painel executa e o outro observa no mesmo instante.
 
 <sub>Cada cartão abre o exercício no relatório.</sub>
 
-O [relatório](docs/RELATORIO_AT.md) reúne a teoria, as 41 telas e a análise de cada exercício, e é a
-base do PDF de entrega. O texto completo do [enunciado](docs/context/enunciado-DR2-AT.md) e da
+O [relatório](docs/RELATORIO_AT.md) reúne a teoria, as 41 telas, os diagramas e a análise de cada exercício, e é a
+base do PDF de entrega e da [página online](https://andrebecker84.github.io/dr2-at-linux-python-paralelismo/). O texto completo do [enunciado](docs/context/enunciado-DR2-AT.md) e da
 [rubrica](docs/context/rubrica-DR2-AT.md) está em `docs/context/`.
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
@@ -126,8 +128,27 @@ base do PDF de entrega. O texto completo do [enunciado](docs/context/enunciado-D
 <sub><b>Ex. 11</b> · por que chunking: com blocos pequenos demais, o processo principal gasta a CPU só distribuindo trabalho; com blocos de menos, sobram workers parados.</sub>
 </p>
 
-O outro gráfico, no topo desta página, compara o host e o container. Os dados dos dois estão em
-[`evidencias/arquivos/`](evidencias/arquivos), em JSON.
+<p align="center">
+<img src="evidencias/graficos/ex11_trabalho.png" alt="Gráfico: os 100 blocos distribuídos pelos 10 workers e as linhas de progresso do processo principal, no mesmo eixo de tempo" width="100%">
+<br/>
+<sub><b>Ex. 11</b> · o paralelismo visto pelo log: cada faixa é um bloco no worker que o calculou, e os losangos são o progresso gravado pelo laço asyncio durante o cálculo.</sub>
+</p>
+
+<p align="center">
+<img src="evidencias/graficos/ex11_convergencia.png" alt="Gráfico: a estimativa parcial de π no log, dentro da faixa de dois desvios padrão, até 2,4 bilhões de amostras" width="49%">
+<img src="evidencias/graficos/ex08_instalacao.png" alt="Gráfico: instante em que cada processo do apt apareceu, por etapa e usuário" width="49%">
+<br/>
+<sub><b>Ex. 11</b> · π parcial dentro da faixa de erro esperada. <b>Ex. 8</b> · os processos que uma instalação cria, por etapa.</sub>
+</p>
+
+<p align="center">
+<img src="evidencias/graficos/ex04_pesos.png" alt="Gráfico: CPU medida e prevista para quatro processos com pesos diferentes" width="100%">
+<br/>
+<sub><b>Ex. 4</b> · o kernel divide a CPU na proporção dos pesos do <code>nice</code>.</sub>
+</p>
+
+O gráfico do topo desta página compara o host e o container. Os dados de todos estão em
+[`evidencias/`](evidencias), nos JSON, nos logs e no texto das telas.
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
@@ -137,24 +158,15 @@ O outro gráfico, no topo desta página, compara o host e o container. Os dados 
 
 <picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/secao-arquitetura-light.svg"><img src="docs/assets/secao-arquitetura.svg" width="100%" alt="04 Arquitetura"></picture>
 
-```mermaid
-flowchart LR
-    cli["linha de comando<br/>samples · workers · n-tasks · chunk-size"] --> pool
-    subgraph principal["mc-principal"]
-        pool["Pool<br/>um bloco por tarefa"]
-        laco["laço asyncio<br/>20+ monitores e progresso"]
-    end
-    pool -- blocos --> w1["mc-worker 1"]
-    pool -- blocos --> w2["mc-worker 2"]
-    pool -- blocos --> wn["mc-worker N"]
-    w1 -- hits --> laco
-    w2 -- hits --> laco
-    wn -- hits --> laco
-    laco --> log[("log contínuo<br/>data · PID · progresso")]
-    w1 --> log
-    w2 --> log
-    wn --> log
-```
+<p align="center">
+<img src="docs/assets/diagramas/ex11_programa.svg" width="100%" alt="Diagrama do programa: o processo principal envia blocos por pipe aos workers do Pool, recebe os hits e mantém o laço asyncio; todos escrevem no mesmo log">
+</p>
+
+No container, o programa é o mesmo; mudam a entrada dos parâmetros, os PIDs e o destino do log:
+
+<p align="center">
+<img src="docs/assets/diagramas/ex12_container.svg" width="100%" alt="Diagrama do container: docker run, imagem, docker-init, mc-principal, forkserver, oito workers e o log gravado num volume do host">
+</p>
 
 | Parte | Onde | Papel |
 |---|---|---|
@@ -311,13 +323,14 @@ linux_at/
 │   └── ex10_tarefa_longa.sh     tarefa que trata HUP, USR1 e TERM
 ├── docs/
 │   ├── RELATORIO_AT.md          teoria, telas e análise de cada exercício (base do PDF)
-│   ├── assets/                  imagens do README e fontes (Poppins e JetBrains Mono, licença OFL)
+│   ├── index.html               página do trabalho, publicada pelo GitHub Pages
+│   ├── assets/                  imagens do README e da página, diagramas e fontes (licença OFL)
 │   └── context/                 enunciado e rubrica
 └── evidencias/
     ├── telas/                   prints do WezTerm, NN-k = Exercício N, tela k
     ├── saidas/                  texto de cada tela
     ├── arquivos/                logs, JSON das medições e arquivos gerados nos exercícios
-    └── graficos/                gráficos dos Exercícios 11 e 12
+    └── graficos/                gráficos dos Exercícios 4, 8, 11 e 12
 ```
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
