@@ -79,7 +79,7 @@ li::marker { color: var(--c); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
 th { padding: 10px 14px; text-align: left; background: #111a2e; color: var(--rotulo); font-size: 11px; font-weight: 600;
   letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--chip); }
-th code { text-transform: none; letter-spacing: 0; }
+th code { text-transform: none; letter-spacing: 0; white-space: nowrap; }
 td { padding: 8px 14px; border-bottom: 1px solid var(--borda); vertical-align: top; }
 td code { overflow-wrap: normal !important; }
 tr:last-child td { border-bottom: 0; }
@@ -110,9 +110,9 @@ figcaption b { margin-right: 9px; font: 400 12.5px var(--mono); color: var(--c);
 .capa img { display: block; width: 100%; height: auto; }
 .capa a { display: block; border: 0; margin: 14px 0; }
 .sumario { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 8px; margin: 14px 0; }
-.sumario a { display: flex; gap: 12px; padding: 9px 14px; border: 1px solid var(--borda); border-radius: 11px;
+.sumario a { display: flex; align-items: center; gap: 12px; line-height: 1.5; overflow-wrap: break-word; padding: 9px 14px; border: 1px solid var(--borda); border-radius: 11px;
   background: var(--sup); color: var(--corpo); font-size: 13.5px; transition: border-color .2s, color .2s; }
-.sumario a span { font: 400 12px/1.95 var(--mono); color: var(--c); }
+.sumario a span { flex: none; width: 2ch; text-align: center; white-space: nowrap; font: 400 12px/1.5 var(--mono); color: var(--c); }
 .sumario a:hover { color: var(--texto); border-color: var(--c); }
 
 /* Demonstração do Monte Carlo */
