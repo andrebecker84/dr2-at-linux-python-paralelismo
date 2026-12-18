@@ -234,7 +234,7 @@ PGID, 7598. O `grep` e o `sed` dormem em `anon_pipe_read`, com 0% de CPU: espera
 ![Diagrama 4. As camadas entre o usuário, o kernel e o hardware, e o que atravessa cada fronteira](assets/diagramas/ex04_camadas.svg)
 
 **Usuário.** O programa roda no nível 3 da CPU: não executa instruções privilegiadas nem acessa a memória de outro
-processo. Para abrir um arquivo ou criar um processo, faz uma **chamada de sistema**.
+processo. Para abrir um arquivo ou criar um processo, faz uma **chamada de sistema** (LOVE, 2010).
 
 **Kernel.** Roda no nível 0 e esconde o hardware atrás de abstrações: a CPU vira **processo**, a memória física vira **espaço
 de endereçamento virtual** e o disco vira **arquivo**. O mesmo `read()` serve para ext4, pipe ou `/sys`, porque o VFS
@@ -243,7 +243,7 @@ escolhe a implementação.
 **Hardware.** Só o kernel o acessa, por meio dos drivers, e ele responde com interrupções.
 
 **Escalonador.** Decide quem usa cada CPU. Na classe normal (`SCHED_OTHER`), o kernel 6.18 usa o EEVDF: cada processo recebe CPU
-na proporção do seu peso, dado pelo `nice`. Acima dela ficam as classes de tempo real (`SCHED_FIFO`, `SCHED_RR` e
+na proporção do seu peso, dado pelo `nice` (STOICA; ABDEL-WAHAB, 1995). Acima dela ficam as classes de tempo real (`SCHED_FIFO`, `SCHED_RR` e
 `SCHED_DEADLINE`); com peso mínimo, a `SCHED_IDLE`.
 
 ### Comandos e execução
@@ -278,7 +278,7 @@ segundos havia alguém esperando CPU (`/proc/pressure/cpu`), mas nenhum processo
 
 O sysfs, montado em `/sys`, mostra os objetos do kernel como arquivos: `/sys/devices` tem a topologia real; `/sys/class` e
 `/sys/block` são links por função. Cada arquivo é um atributo, gerado na hora da leitura. Quando um dispositivo surge,
-o kernel emite um *uevent*, e o `systemd-udevd` cria o nome em `/dev`.
+o kernel emite um *uevent*, e o `systemd-udevd` cria o nome em `/dev` (THE KERNEL DEVELOPMENT COMMUNITY, 2026).
 
 ### Comandos e execução
 
@@ -369,7 +369,7 @@ O `umount` foi recusado (*target is busy*) enquanto o `dd` escrevia. Depois de e
 
 O kernel inicia só o PID 1, o systemd, que inicia o resto. Ele descreve cada item como uma **unidade** (serviço, socket, timer,
 montagem) e resolve as dependências até um *target*, o estado desejado. Cada serviço roda no seu **cgroup**, e assim o
-systemd sabe quais processos são dele e quanto consomem.
+systemd sabe quais processos são dele e quanto consomem (WARD, 2021).
 
 ### Comandos e execução
 
@@ -453,7 +453,7 @@ periodicamente. O `dpkg -V` não apontou arquivo alterado.
 
 ### Teoria: o que é um container no Linux
 
-Container é um **processo comum**, que o kernel executa com três restrições:
+Container é um **processo comum**, que o kernel executa com três restrições (DOCKER INC., 2026):
 
 - **Namespaces** limitam o que ele *vê*: processos, montagens, rede, hostname e comunicação entre processos.
 - **Cgroups** limitam o que ele *usa*: CPU, memória e número de processos.
@@ -506,7 +506,7 @@ trata, e só morreria com o `SIGKILL`.
 ### Teoria
 
 Um sinal é uma notificação assíncrona que o kernel entrega a um processo, que pode aceitar a ação padrão, ignorar ou
-tratar. As exceções são `SIGKILL` e `SIGSTOP`, que o kernel aplica sem consultar o processo.
+tratar. As exceções são `SIGKILL` e `SIGSTOP`, que o kernel aplica sem consultar o processo (KERRISK, 2010).
 
 ### Comandos e execução
 
@@ -544,7 +544,7 @@ com a raiz do número de amostras: uma casa decimal a mais exige cem vezes mais 
 e, como os pontos são independentes, fácil de dividir.
 
 Threads não resolvem, porque o GIL deixa só uma executar *bytecode* por vez. O `multiprocessing` cria processos, que o kernel
-distribui pelas CPUs. O preço é a coordenação: cada tarefa é serializada, viaja por um pipe e volta.
+distribui pelas CPUs. O preço é a coordenação: cada tarefa é serializada, viaja por um pipe e volta (PYTHON SOFTWARE FOUNDATION, 2026).
 
 ### Arquitetura do programa
 
@@ -873,10 +873,10 @@ demonstraria do Exercício 12 está documentado aqui:
 
 ## Referências
 
-- DOCKER INC. *Docker documentation*: Dockerfile reference; Resource constraints; Volumes. Disponível em: docs.docker.com. Acesso em: 15 dez. 2026.
+- DOCKER INC. *Docker documentation*: Dockerfile reference; Resource constraints; Volumes. 2026. Disponível em: https://docs.docker.com/. Acesso em: 15 dez. 2026.
 - KERRISK, M. *The Linux programming interface*: a Linux and UNIX system programming handbook. San Francisco: No Starch Press, 2010.
 - LOVE, R. *Linux kernel development*. 3. ed. Upper Saddle River: Addison-Wesley, 2010.
-- PYTHON SOFTWARE FOUNDATION. *multiprocessing*: process-based parallelism; *asyncio*: asynchronous I/O. Disponível em: docs.python.org/3. Acesso em: 15 dez. 2026.
+- PYTHON SOFTWARE FOUNDATION. *multiprocessing*: process-based parallelism; *asyncio*: asynchronous I/O. 2026. Disponível em: https://docs.python.org/3/. Acesso em: 15 dez. 2026.
 - STOICA, I.; ABDEL-WAHAB, H. *Earliest eligible virtual deadline first*: a flexible and accurate mechanism for proportional share resource allocation. Norfolk: Old Dominion University, 1995.
-- THE KERNEL DEVELOPMENT COMMUNITY. *The Linux kernel documentation*: EEVDF scheduler; Control group v2; sysfs; uinput. Disponível em: docs.kernel.org. Acesso em: 15 dez. 2026.
+- THE KERNEL DEVELOPMENT COMMUNITY. *The Linux kernel documentation*: EEVDF scheduler; Control group v2; sysfs; uinput. 2026. Disponível em: https://docs.kernel.org/. Acesso em: 15 dez. 2026.
 - WARD, B. *How Linux works*: what every superuser should know. 3. ed. San Francisco: No Starch Press, 2021.

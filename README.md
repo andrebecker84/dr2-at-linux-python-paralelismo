@@ -337,13 +337,13 @@ aqui. O professor Leonardo Silva da Gloria dispensou o vídeo de defesa.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="docs/assets/secao-referencias-light.svg"><img src="docs/assets/secao-referencias.svg" width="100%" alt="11 Referências"></picture>
 
-- DOCKER INC. *Docker documentation*: Dockerfile reference; Resource constraints; Volumes. docs.docker.com.
-- KERRISK, M. *The Linux programming interface*. No Starch Press, 2010.
-- LOVE, R. *Linux kernel development*. 3. ed. Addison-Wesley, 2010.
-- PYTHON SOFTWARE FOUNDATION. *multiprocessing* e *asyncio*. docs.python.org/3.
-- STOICA, I.; ABDEL-WAHAB, H. *Earliest eligible virtual deadline first*. Old Dominion University, 1995.
-- THE KERNEL DEVELOPMENT COMMUNITY. *The Linux kernel documentation*: EEVDF, cgroup v2, sysfs e uinput. docs.kernel.org.
-- WARD, B. *How Linux works*. 3. ed. No Starch Press, 2021.
+- DOCKER INC. *Docker documentation*: Dockerfile reference; Resource constraints; Volumes. 2026. Disponível em: <https://docs.docker.com/>. Acesso em: 15 dez. 2026.
+- KERRISK, M. *The Linux programming interface*. San Francisco: No Starch Press, 2010.
+- LOVE, R. *Linux kernel development*. 3. ed. Upper Saddle River: Addison-Wesley, 2010.
+- PYTHON SOFTWARE FOUNDATION. *multiprocessing* e *asyncio*. 2026. Disponível em: <https://docs.python.org/3/>. Acesso em: 15 dez. 2026.
+- STOICA, I.; ABDEL-WAHAB, H. *Earliest eligible virtual deadline first*. Norfolk: Old Dominion University, 1995.
+- THE KERNEL DEVELOPMENT COMMUNITY. *The Linux kernel documentation*: EEVDF, cgroup v2, sysfs e uinput. 2026. Disponível em: <https://docs.kernel.org/>. Acesso em: 15 dez. 2026.
+- WARD, B. *How Linux works*. 3. ed. San Francisco: No Starch Press, 2021.
 
 <p align="right"><a href="#indice">⬆ voltar ao índice</a></p>
 
